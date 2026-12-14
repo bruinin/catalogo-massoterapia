@@ -115,6 +115,44 @@ a{text-decoration:none}
  .final img{height:26rem}.final .texto{padding:3rem 6vw}.final h2{font-size:2.2rem}.final p{font-size:1.02rem}
  .form{padding:2rem 1.4rem}
 }
+
+/* Animações suaves: entrada, rolagem, passar o mouse e toque */
+@keyframes subir{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+@keyframes aparecer{from{opacity:0}to{opacity:1}}
+@keyframes zoomLento{from{transform:scale(1.12)}to{transform:scale(1)}}
+@keyframes flutuar{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes brilho{from{transform:translateX(-130%) skewX(-18deg)}to{transform:translateX(230%) skewX(-18deg)}}
+.hero-texto h1{animation:subir 1s cubic-bezier(.22,.8,.3,1) both}
+.hero-texto p{animation:subir 1s .18s cubic-bezier(.22,.8,.3,1) both}
+.hero-texto .botao{animation:subir 1s .36s cubic-bezier(.22,.8,.3,1) both}
+.hero img{animation:zoomLento 2.4s cubic-bezier(.22,.8,.3,1) both}
+.topo{animation:aparecer .8s ease both;transition:box-shadow .35s ease}
+.topo nav a{position:relative;transition:color .25s ease}
+.topo nav a::after{content:"";position:absolute;left:0;bottom:-.35rem;width:100%;height:2px;background:#ead9c2;transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.22,.8,.3,1)}
+.topo nav a:hover{color:#fff}
+.topo nav a:hover::after{transform:scaleX(1)}
+.botao{position:relative;overflow:hidden;transition:transform .3s cubic-bezier(.22,.8,.3,1),box-shadow .3s ease,background .3s ease,color .3s ease}
+.botao::after{content:"";position:absolute;top:0;bottom:0;width:45%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform:translateX(-130%) skewX(-18deg);pointer-events:none}
+.botao:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(30,18,8,.28)}
+.botao:hover::after{animation:brilho .8s ease}
+.botao:active{transform:translateY(0) scale(.98)}
+.cartao,.pacote,.plano{transition:transform .45s cubic-bezier(.22,.8,.3,1),box-shadow .45s ease}
+.cartao:hover,.pacote:hover{transform:translateY(-10px)}
+.cartao:hover{box-shadow:0 26px 55px rgba(60,35,15,.24)}
+.plano:hover{transform:translateY(-10px);box-shadow:0 28px 60px rgba(60,35,15,.26)}
+.plano.destaque:hover{transform:scale(1.04) translateY(-10px)}
+.cartao img,.pacote img{transition:transform .8s cubic-bezier(.22,.8,.3,1)}
+.cartao:hover img,.pacote:hover img{transform:scale(1.07)}
+.plano .selo{animation:flutuar 3.2s ease-in-out infinite}
+.revelar{opacity:0;transform:translateY(42px);transition:opacity .9s cubic-bezier(.22,.8,.3,1),transform .9s cubic-bezier(.22,.8,.3,1)}
+.revelar.visivel{opacity:1;transform:none}
+.revelar.atraso1{transition-delay:.12s}.revelar.atraso2{transition-delay:.24s}.revelar.atraso3{transition-delay:.36s}
+.form input,.form select{transition:border-color .25s ease,box-shadow .25s ease,transform .25s ease}
+.form input:focus,.form select:focus{outline:none;border-color:#8a5a35;box-shadow:0 0 0 4px rgba(138,90,53,.18);transform:translateY(-1px)}
+.final img{transition:transform 1.2s cubic-bezier(.22,.8,.3,1)}
+.final:hover img{transform:scale(1.04)}
+@media(max-width:900px){.plano.destaque:hover{transform:translateY(-10px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.revelar{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -210,6 +248,18 @@ a{text-decoration:none}
   .then(function(res){if(res.ok&&res.j.url){window.location.href=res.j.url;}else{msg.textContent=res.j.erro||'Cadastro guardado. Entraremos em contato pelo WhatsApp.';}})
   .catch(function(e){msg.textContent=e.message||'Não foi possível enviar agora. Tente de novo.';});
  });
+})();
+</script>
+
+<script>
+(function(){
+ var alvos=document.querySelectorAll('.relax .cartao,.relax .texto,.pacotes h2,.pacote,.planos h2,.planos .intro,.plano,.form,.final .texto');
+ alvos.forEach(function(el,i){el.classList.add('revelar');if(i%3===1)el.classList.add('atraso1');if(i%3===2)el.classList.add('atraso2');});
+ if(!('IntersectionObserver' in window)){alvos.forEach(function(el){el.classList.add('visivel');});return;}
+ var obs=new IntersectionObserver(function(entradas){entradas.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visivel');obs.unobserve(e.target);}});},{threshold:.14,rootMargin:'0px 0px -6% 0px'});
+ alvos.forEach(function(el){obs.observe(el);});
+ var topo=document.querySelector('.topo');
+ window.addEventListener('scroll',function(){topo.style.boxShadow=window.scrollY>24?'0 14px 34px rgba(0,0,0,.32)':'none';},{passive:true});
 })();
 </script>
 </body>
