@@ -153,6 +153,24 @@ a{text-decoration:none}
 .final:hover img{transform:scale(1.04)}
 @media(max-width:900px){.plano.destaque:hover{transform:translateY(-10px)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.revelar{opacity:1;transform:none}}
+
+/* Organização e encaixe dos botões */
+section[id]{scroll-margin-top:5.5rem}
+.topo nav,.topo .direita{align-items:center}
+.busca{display:inline-grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:50%;transition:background .25s ease,transform .25s ease}
+.busca:hover{background:rgba(234,217,194,.18);transform:scale(1.08)}
+.botao{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:3.5rem;line-height:1;text-align:center;vertical-align:middle;white-space:nowrap}
+.hero-texto .botao,.relax .texto .botao{align-self:flex-start}
+.relax .texto{display:flex;flex-direction:column;align-items:flex-start}
+.cartao{display:flex;flex-direction:column;height:100%}
+.cartao div{flex:1;display:flex;flex-direction:column;justify-content:center}
+.pacote{display:flex;flex-direction:column;height:100%}
+.pacote p{flex:1}
+.plano .botao{margin-top:auto;align-self:stretch}
+.form .botao{align-self:stretch}
+.final .texto .botao{align-self:flex-start}
+img{max-width:100%}
+@media(max-width:640px){.botao{min-height:3.4rem;padding:.95rem 1.8rem}.hero-texto .botao{align-self:flex-start}section[id]{scroll-margin-top:7rem}}
 </style>
 </head>
 <body>
@@ -253,7 +271,7 @@ a{text-decoration:none}
 
 <script>
 (function(){
- var alvos=document.querySelectorAll('.relax .cartao,.relax .texto,.pacotes h2,.pacote,.planos h2,.planos .intro,.plano,.form,.final .texto');
+ var alvos=document.querySelectorAll('.relax .cartao,.relax .texto,.pacotes h2,.pacote,.planos h2,.planos .intro,.plano,.form');
  alvos.forEach(function(el,i){el.classList.add('revelar');if(i%3===1)el.classList.add('atraso1');if(i%3===2)el.classList.add('atraso2');});
  if(!('IntersectionObserver' in window)){alvos.forEach(function(el){el.classList.add('visivel');});return;}
  var obs=new IntersectionObserver(function(entradas){entradas.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visivel');obs.unobserve(e.target);}});},{threshold:.14,rootMargin:'0px 0px -6% 0px'});
