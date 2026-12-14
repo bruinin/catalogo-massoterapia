@@ -1,3 +1,29 @@
+// Botão de cor: alterna entre preto e branco (padrão), só branco e só preto.
+// A escolha fica guardada no navegador da visitante.
+(function () {
+  var botao = document.getElementById("botao-tema");
+  if (!botao) return;
+  var texto = document.getElementById("botao-tema-texto");
+  var ordem = ["misto", "branco", "preto"];
+  var rotulos = { misto: "Só branco", branco: "Só preto", preto: "Preto e branco" };
+  var atual = "misto";
+  try {
+    var salvo = window.localStorage.getItem("tema-site");
+    if (ordem.indexOf(salvo) >= 0) atual = salvo;
+  } catch (e) { /* sem armazenamento, fica no padrão */ }
+  function aplicar() {
+    document.documentElement.setAttribute("data-tema", atual);
+    texto.textContent = rotulos[atual];
+    botao.setAttribute("aria-label", "Mudar a cor do site para " + rotulos[atual].toLowerCase());
+  }
+  botao.addEventListener("click", function () {
+    atual = ordem[(ordem.indexOf(atual) + 1) % ordem.length];
+    try { window.localStorage.setItem("tema-site", atual); } catch (e) { /* ignora */ }
+    aplicar();
+  });
+  aplicar();
+})();
+
 // Formulário de assinatura: cadastra no servidor e tenta abrir o pagamento.
 // Se o pagamento online ainda não estiver ativado, mostra a mensagem
 // honesta do servidor (o cadastro já ficou guardado).

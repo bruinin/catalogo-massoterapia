@@ -156,3 +156,31 @@ th { background: #111; color: #fff; }
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+
+/* Botão de mudança de cor: só branco / só preto */
+.botao-tema {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .5rem 1rem; border: 2px solid #111; border-radius: 999px;
+  background: #fff; color: #111; font-weight: 700; font-size: .95rem; cursor: pointer;
+}
+.botao-tema:hover { background: #111; color: #fff; }
+.tema-icone {
+  width: 1rem; height: 1rem; border-radius: 50%; border: 2px solid currentColor;
+  background: linear-gradient(90deg, #fff 50%, #111 50%);
+}
+html[data-tema="branco"] :is(body, .topo, .hero, .numeros, .evento, .evento-caixa, .rodape, .cartao, .plano, .form-assinatura, .depoimento, .botao, .botao-tema, .selo, .whats-flutuante, input, select, th) {
+  background-color: #fff !important; color: #111 !important; border-color: #111 !important;
+}
+html[data-tema="branco"] :is(a, .marca-sub, .hero-nota, .numero span, .form-nota, .rodape-fim) { color: #222 !important; }
+html[data-tema="branco"] :is(.cartao:hover, .botao:hover, .botao-tema:hover, .whats-flutuante:hover) { background-color: #111 !important; color: #fff !important; }
+html[data-tema="branco"] .arte-svg :is(rect, path) { fill: #fff !important; stroke: #111 !important; }
+html[data-tema="branco"] :focus-visible { outline-color: #111 !important; }
+
+html[data-tema="preto"] :is(body, .topo, .hero, .numeros, .evento, .evento-caixa, .rodape, .cartao, .plano, .form-assinatura, .depoimento, .botao, .botao-tema, .selo, .whats-flutuante, input, select, th) {
+  background-color: #000 !important; color: #fff !important; border-color: #fff !important;
+}
+html[data-tema="preto"] :is(a, .marca-sub, .hero-nota, .numero span, .form-nota, .rodape-fim) { color: #eee !important; }
+html[data-tema="preto"] :is(.cartao:hover, .botao:hover, .botao-tema:hover, .whats-flutuante:hover) { background-color: #fff !important; color: #000 !important; }
+html[data-tema="preto"] .arte-svg :is(rect, path) { fill: #000 !important; stroke: #fff !important; }
+html[data-tema="preto"] :focus-visible { outline-color: #fff !important; }
+html[data-tema="preto"] .consentimento input { accent-color: #fff; }
