@@ -8,9 +8,9 @@
 
 export const site = {
   // ⚠️ TROCAR: nome da marca / profissional
-  marca: "Espaço Bem-Estar",
+  marca: "Resiay",
   profissional: "Massoterapia & Bem-Estar",
-  slogan: "Cuide do seu corpo e mente",
+  slogan: "Redefine Relaxation",
   descricaoSeo:
     "Massoterapia para relaxar, aliviar dores e cuidar do corpo e da mente. Conheça os serviços, assine um plano mensal e agende pelo WhatsApp.",
   urlPublica: "https://www.exemplo.com.br", // ⚠️ TROCAR pelo domínio real
@@ -24,7 +24,7 @@ export const site = {
   instagram: "https://www.instagram.com/", // ⚠️ TROCAR pelo perfil real
 
   hero: {
-    titulo: "Cuide do seu corpo e mente",
+    titulo: "Redefine Relaxation",
     texto:
       "Massagens terapêuticas e relaxantes para aliviar tensões, reduzir o estresse e devolver o equilíbrio ao seu dia a dia.",
     botaoPrincipal: "Ver planos de assinatura",

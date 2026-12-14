@@ -171,8 +171,10 @@ export function createServer(options = {}) {
           "Cache-Control": "public, max-age=300",
         });
       }
-      if (req.method === "GET" && ["/styles.css", "/app.js", "/favicon.svg"].includes(url.pathname)) {
+      const fotos = ["/fotos/hero.jpg", "/fotos/servico-relaxante.jpg", "/fotos/servico-drenagem.jpg", "/fotos/pacote-essencial.jpg", "/fotos/pacote-equilibrio.jpg", "/fotos/pacote-intensivo.jpg", "/fotos/final.jpg"];
+      if (req.method === "GET" && ["/styles.css", "/app.js", "/favicon.svg", ...fotos].includes(url.pathname)) {
         const types = { "/styles.css": "text/css; charset=utf-8", "/app.js": "text/javascript; charset=utf-8", "/favicon.svg": "image/svg+xml" };
+        for (const foto of fotos) types[foto] = "image/jpeg";
         return send(res, 200, readFileSync(join(root, "public", url.pathname)), types[url.pathname], {
           "Cache-Control": "public, max-age=86400",
         });

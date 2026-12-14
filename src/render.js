@@ -1,5 +1,6 @@
 import { site, formatarPreco } from "../config/site.config.js";
 import { escapeHtml } from "./security.js";
+import { FOTOS } from "./fotos.js";
 
 // Composições gráficas próprias em preto e branco (SVG), nos espaços onde
 // depois entram fotos reais. Para trocar: substitua o bloco .arte por
@@ -83,6 +84,7 @@ export function renderHome() {
     .map(
       (p) => `
       <article class="plano${p.destaque ? " destaque" : ""}">
+        <img class="plano-foto" src="${FOTOS["pacote_" + p.id]}" alt="Sessão de massagem do plano ${escapeHtml(p.nome)}">
         ${p.destaque ? '<span class="selo">Mais escolhido</span>' : ""}
         <h3>Plano ${escapeHtml(p.nome)}</h3>
         <p class="plano-desc">${escapeHtml(p.descricao)}</p>
@@ -145,11 +147,28 @@ export function renderHome() {
       </div>
       <p class="hero-nota">Planos mensais sem fidelidade · Agendamento pelo WhatsApp</p>
     </div>
-    <div class="hero-arte">${arteHero}</div>
+    <div class="hero-arte"><img src="${FOTOS.hero}" alt="Mulher relaxando durante sessão de massoterapia"></div>
+  </section>
+
+  <section class="secao intro-spa">
+    <div class="intro-cartoes">
+      <article class="intro-cartao"><img src="${FOTOS.servico_relaxante}" alt="Massagem relaxante"><div><h3>Massagem Relaxante</h3><p>Alivia o estresse e a tensão do dia a dia, promovendo relaxamento profundo.</p></div></article>
+      <article class="intro-cartao"><img src="${FOTOS.servico_drenagem}" alt="Drenagem linfática"><div><h3>Drenagem Linfática</h3><p>Estimula a circulação, reduz inchaço e ajuda na recuperação do corpo.</p></div></article>
+    </div>
+    <div class="intro-texto">
+      <h2>Relinespás</h2>
+      <p>Cuide do seu corpo e mente com atendimento personalizado: antes de cada sessão, conversamos sobre suas dores, sua rotina e o que você espera do tratamento, para escolher a técnica ideal para o seu momento.</p>
+      <a class="botao botao-escuro" href="#planos">Book Now</a>
+    </div>
+  </section>
+
+  <section class="secao pacotes" id="pacotes">
+    <h2>Packages</h2>
+    <div class="grade-planos">${planos}</div>
   </section>
 
   <section class="secao sobre" id="sobre">
-    <div class="sobre-arte">${arteGaleria(1)}</div>
+    <div class="sobre-arte"><img src="${FOTOS.servico_relaxante}" alt="Atendimento de massoterapia"></div>
     <div>
       <h2>${escapeHtml(site.sobre.titulo)}</h2>
       ${site.sobre.paragrafos.map((p) => `<p>${escapeHtml(p)}</p>`).join("")}
@@ -168,7 +187,6 @@ export function renderHome() {
   <section class="secao planos-secao" id="planos">
     <h2>Planos de assinatura</h2>
     <p class="secao-intro">Cuidado contínuo custa menos que sessões avulsas — e você não precisa lembrar de agendar do zero todo mês. Assine pelo próprio site, sem fidelidade.</p>
-    <div class="grade-planos">${planos}</div>
 
     <form id="assinar" class="form-assinatura" novalidate>
       <h3>Assinar agora</h3>
@@ -212,8 +230,13 @@ export function renderHome() {
     <div class="grade-depoimentos">${depoimentos}</div>
   </section>
 
+  <section class="final-spa">
+    <img src="${FOTOS.final}" alt="Sessão de massoterapia">
+    <div><h2>O cuidado que o seu corpo merece</h2><p>Seja para relaxar, tratar uma dor que insiste em voltar ou manter uma rotina de autocuidado, aqui você encontra uma pausa de verdade.</p><a class="botao botao-contorno-claro" href="#planos">Book Now</a></div>
+  </section>
+
   <section class="galeria" aria-label="Galeria do espaço">
-    ${[0, 1, 2, 3, 4].map((i) => `<div class="galeria-item">${arteGaleria(i)}</div>`).join("")}
+    ${["servico_relaxante", "servico_drenagem", "pacote_essencial", "pacote_equilibrio", "pacote_intensivo"].map((f) => `<div class="galeria-item"><img src="${FOTOS[f]}" alt="Sessão de massoterapia"></div>`).join("")}
   </section>
 </main>
 
