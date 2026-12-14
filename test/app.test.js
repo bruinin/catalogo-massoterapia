@@ -37,8 +37,7 @@ test("página inicial responde com as seções e headers de segurança", async (
     "RELAXE, RENOVE",
     "Pacotes",
     "Agendar agora",
-    "Planos de assinatura",
-    "Assinar agora",
+    'href="planos.html" target="_blank"',
     "Privacidade e segurança",
     "Chamar no WhatsApp",
   ]) {
@@ -48,6 +47,17 @@ test("página inicial responde com as seções e headers de segurança", async (
   assert.equal(r.headers.get("x-content-type-options"), "nosniff");
   assert.equal(r.headers.get("x-frame-options"), "DENY");
   assert.ok(r.headers.get("referrer-policy"));
+});
+
+test("planos abrem em página própria, fora da inicial", async () => {
+  const home = await (await fetch(base + "/")).text();
+  assert.ok(!home.includes('<section class="planos"'), "planos não ficam na inicial");
+  const r = await fetch(base + "/planos.html");
+  assert.equal(r.status, 200);
+  const html = await r.text();
+  for (const trecho of ["Planos de assinatura", "Assinar agora", "Plano Intensivo", "Privacidade e segurança"]) {
+    assert.ok(html.includes(trecho), `faltou nos planos: ${trecho}`);
+  }
 });
 
 test("cadastro de assinatura válido grava no banco", async () => {

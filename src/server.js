@@ -5,7 +5,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { randomUUID } from "node:crypto";
 import { site } from "../config/site.config.js";
 import { openDb } from "./db.js";
-import { renderHome, renderAdmin, renderAdminLogin } from "./render.js";
+import { renderHome, renderPlanos, renderAdmin, renderAdminLogin } from "./render.js";
 import {
   securityHeaders,
   sanitizeText,
@@ -70,6 +70,7 @@ export function createServer(options = {}) {
   const limiteAssinatura = createRateLimiter({ max: 5, windowMs: 10 * 60 * 1000 });
   const limiteLogin = createRateLimiter({ max: 5, windowMs: 15 * 60 * 1000 });
   const homeHtml = renderHome();
+  const planosHtml = renderPlanos();
 
   const adminAtivo = Boolean(env.ADMIN_PASSWORD_HASH && env.SESSION_SECRET);
   const sessaoValida = (req) =>
@@ -168,6 +169,11 @@ export function createServer(options = {}) {
     try {
       if (req.method === "GET" && url.pathname === "/") {
         return send(res, 200, homeHtml, "text/html; charset=utf-8", {
+          "Cache-Control": "public, max-age=300",
+        });
+      }
+      if (req.method === "GET" && (url.pathname === "/planos" || url.pathname === "/planos.html")) {
+        return send(res, 200, planosHtml, "text/html; charset=utf-8", {
           "Cache-Control": "public, max-age=300",
         });
       }

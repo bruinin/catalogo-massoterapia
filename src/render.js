@@ -33,7 +33,7 @@ function arteGaleria(i) {
 </svg>`;
 }
 
-export function renderHome() {
+function renderPaginaCompleta() {
   return `<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -245,9 +245,9 @@ body{background:#17110d}.pagina{background:#17110d}
     <a href="#inicio">Início</a>
     <a href="#relinespas">Serviços</a>
     <a href="#packages">Pacotes</a>
-    <a href="#planos">Planos</a>
+    <a href="planos.html" target="_blank" rel="noopener">Planos</a>
   </nav>
-  <div class="direita"><a href="#planos" style="color:#e8dcc8">Agendar agora</a>
+  <div class="direita"><a href="planos.html" target="_blank" rel="noopener" style="color:#e8dcc8">Agendar agora</a>
   <button class="busca" type="button" aria-label="Buscar pacotes" onclick="document.getElementById('packages').scrollIntoView({behavior:'smooth'})">⌕</button></div>
 </header>
 <main>
@@ -255,7 +255,7 @@ body{background:#17110d}.pagina{background:#17110d}
   <div class="hero-texto">
     <h1>Redefina o<br>Relaxamento</h1>
     <p>Massagens terapêuticas e relaxantes para aliviar tensões, reduzir o estresse e devolver o equilíbrio ao seu dia a dia.</p>
-    <a class="botao botao-claro" href="#planos">Agendar agora</a>
+    <a class="botao botao-claro" href="planos.html" target="_blank" rel="noopener">Agendar agora</a>
   </div>
   <img src="${FOTOS.hero}" alt="Mulher relaxando durante sessão de massoterapia">
 </section>
@@ -267,15 +267,15 @@ body{background:#17110d}.pagina{background:#17110d}
   <div class="texto">
     <h2>RELAXE, RENOVE</h2>
     <p>Atendimento personalizado: antes de cada sessão, conversamos sobre suas dores, sua rotina e o que você espera do tratamento, para escolher a técnica ideal para o seu momento.</p>
-    <a class="botao botao-escuro" href="#planos">Agendar agora</a>
+    <a class="botao botao-escuro" href="planos.html" target="_blank" rel="noopener">Agendar agora</a>
   </div>
 </section>
 <section class="pacotes" id="packages">
   <h2>Pacotes</h2>
   <div class="grade">
-    <a class="pacote" href="#planos"><img src="${FOTOS.pacote1}" alt="Pacote Essencial"><h3>Essencial</h3><p>Sessões para relaxar, aliviar tensões e cuidar do corpo e da mente.</p></a>
-    <a class="pacote" href="#planos"><img src="${FOTOS.pacote2}" alt="Pacote Equilíbrio"><h3>Equilíbrio</h3><p>Cuidado contínuo, uma sessão por semana, sem fidelidade.</p></a>
-    <a class="pacote" href="#planos"><img src="${FOTOS.pacote3}" alt="Pacote Intensivo"><h3>Intensivo</h3><p>Tratamento contínuo para rotina intensa de treinos e trabalho.</p></a>
+    <a class="pacote" href="planos.html" target="_blank" rel="noopener"><img src="${FOTOS.pacote1}" alt="Pacote Essencial"><h3>Essencial</h3><p>Sessões para relaxar, aliviar tensões e cuidar do corpo e da mente.</p></a>
+    <a class="pacote" href="planos.html" target="_blank" rel="noopener"><img src="${FOTOS.pacote2}" alt="Pacote Equilíbrio"><h3>Equilíbrio</h3><p>Cuidado contínuo, uma sessão por semana, sem fidelidade.</p></a>
+    <a class="pacote" href="planos.html" target="_blank" rel="noopener"><img src="${FOTOS.pacote3}" alt="Pacote Intensivo"><h3>Intensivo</h3><p>Tratamento contínuo para rotina intensa de treinos e trabalho.</p></a>
   </div>
 </section>
 
@@ -310,14 +310,14 @@ body{background:#17110d}.pagina{background:#17110d}
   <div class="texto">
     <h2>O Cuidado Que<br>Seu Corpo Merece</h2>
     <p>Seja para relaxar, tratar uma dor que insiste em voltar ou manter uma rotina de autocuidado, aqui você encontra uma pausa de verdade.</p>
-    <a class="botao botao-contorno" href="#inicio">Agendar agora</a>
+    <a class="botao botao-contorno" href="planos.html" target="_blank" rel="noopener">Agendar agora</a>
   </div>
 </section>
 </main>
 <footer class="rodape">
   <div class="rodape-grade">
     <div><h3>Resiay</h3><p>Massoterapia &amp; Bem-Estar. Redefina o Relaxamento com massagens terapêuticas e relaxantes, atendimento personalizado e planos mensais sem fidelidade.</p></div>
-    <div><h4>Navegação</h4><ul><li><a href="#inicio">Início</a></li><li><a href="#relinespas">Serviços</a></li><li><a href="#packages">Pacotes</a></li><li><a href="#planos">Planos de assinatura</a></li><li><a href="#assinar">Assinar agora</a></li></ul></div>
+    <div><h4>Navegação</h4><ul><li><a href="#inicio">Início</a></li><li><a href="#relinespas">Serviços</a></li><li><a href="#packages">Pacotes</a></li><li><a href="planos.html" target="_blank" rel="noopener">Planos de assinatura</a></li><li><a href="planos.html#assinar" target="_blank" rel="noopener">Assinar agora</a></li></ul></div>
     <div><h4>Atendimento</h4><ul><li><a class="whats-link" href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20as%20massagens%20e%20os%20planos." target="_blank" rel="noopener">Chamar no WhatsApp</a></li><li>Segunda a sábado, das 9h às 19h</li><li>contato@exemplo.com.br</li><li>Rua Exemplo, 123 — Centro, São Paulo/SP</li></ul></div>
     <div><h4>Privacidade e segurança</h4><p>Seus dados são usados somente para a sua assinatura, agendamentos e contato pelo WhatsApp e e-mail. Não vendemos nem compartilhamos seus dados com terceiros para publicidade. O pagamento é feito em ambiente seguro do provedor de pagamento, sem guardar os dados do seu cartão neste site. Você pode pedir a correção ou a exclusão dos seus dados a qualquer momento pelo WhatsApp ou e-mail.</p></div>
   </div>
@@ -355,6 +355,24 @@ body{background:#17110d}.pagina{background:#17110d}
 </script>
 </body>
 </html>`;
+}
+
+// Página inicial: sem a seção de planos (ela abre em nova aba)
+export function renderHome() {
+  return renderPaginaCompleta().replace(/<section class="planos" id="planos">[\s\S]*?<\/section>\n<section class="final"/, '<section class="final"');
+}
+
+// Nova aba de planos: mesmo visual, página própria só com planos e assinatura
+export function renderPlanos() {
+  let html = renderPaginaCompleta();
+  html = html.replace('<title>Resiay — Redefina o Relaxamento</title>', '<title>Planos de assinatura — Resiay</title>');
+  html = html.replace(/<section class="hero"[\s\S]*?<section class="planos"/, '<section class="planos"');
+  html = html.replace(/<section class="final"[\s\S]*?<\/main>/, '</main>');
+  html = html.replaceAll('href="#inicio"', 'href="/"')
+             .replaceAll('href="#relinespas"', 'href="/#relinespas"')
+             .replaceAll('href="#packages"', 'href="/#packages"')
+             .replaceAll('href="planos.html" target="_blank" rel="noopener"', 'href="#planos"');
+  return html;
 }
 
 export function renderAdminLogin(mensagem = "") {
