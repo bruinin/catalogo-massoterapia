@@ -171,6 +171,42 @@ section[id]{scroll-margin-top:5.5rem}
 .final .texto .botao{align-self:flex-start}
 img{max-width:100%}
 @media(max-width:640px){.botao{min-height:3.4rem;padding:.95rem 1.8rem}.hero-texto .botao{align-self:flex-start}section[id]{scroll-margin-top:7rem}}
+
+/* Navegação redondinha, planos flutuando e rodapé completo */
+.topo{margin:.8rem 1rem 0;padding:.75rem 1.6rem;border-radius:999px;background:rgba(20,16,13,.94);border:1px solid rgba(234,217,194,.35);box-shadow:0 16px 40px rgba(20,12,5,.28);backdrop-filter:blur(10px)}
+.topo nav{background:rgba(234,217,194,.12);border:1px solid rgba(234,217,194,.22);border-radius:999px;padding:.35rem;gap:.25rem}
+.topo nav a{padding:.55rem 1.05rem;border-radius:999px}
+.topo nav a::after{display:none}
+.topo nav a:hover{background:#ead9c2;color:#211711;transform:translateY(-1px)}
+.topo .direita a:first-child{background:#ead9c2;color:#211711!important;padding:.65rem 1.25rem;border-radius:999px;font-weight:800;transition:transform .3s ease,box-shadow .3s ease}
+.topo .direita a:first-child:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.plano{animation:flutuar 4.6s ease-in-out infinite}
+.grade-planos .plano:nth-child(2){animation-delay:.7s}
+.grade-planos .plano:nth-child(3){animation-delay:1.4s}
+.plano.destaque{transform:none;border:2px solid #ead9c2}
+.plano:hover{animation-play-state:paused;transform:translateY(-14px) scale(1.02)}
+.plano.destaque:hover{transform:translateY(-14px) scale(1.02)}
+.plano .botao{animation:flutuar 3.4s ease-in-out infinite}
+.grade-planos .plano:nth-child(2) .botao{animation-delay:.5s}
+.grade-planos .plano:nth-child(3) .botao{animation-delay:1s}
+.cartao:hover,.pacote:hover{animation:flutuar 2.8s ease-in-out infinite}
+.whats-flutuante{position:fixed;right:1.2rem;bottom:1.2rem;z-index:30;display:inline-flex;align-items:center;gap:.55rem;background:#25d366;color:#fff;font-weight:850;padding:.95rem 1.35rem;border-radius:999px;box-shadow:0 18px 42px rgba(0,0,0,.32);animation:flutuar 3.2s ease-in-out infinite;transition:transform .3s ease}
+.whats-flutuante::before{content:"";position:absolute;inset:-6px;border-radius:999px;border:2px solid rgba(37,211,102,.55);animation:pulsar 2s ease-out infinite}
+@keyframes pulsar{from{opacity:.8;transform:scale(.96)}to{opacity:0;transform:scale(1.14)}}
+.whats-flutuante:hover{transform:translateY(-4px) scale(1.04)}
+.rodape{text-align:left;padding:4.5rem 7vw 2rem}
+.rodape-grade{display:grid;grid-template-columns:1.4fr .8fr 1fr 1.2fr;gap:2.5rem;max-width:80rem;margin:0 auto}
+.rodape h3{color:#fff;font-size:1.35rem;margin-bottom:1rem}
+.rodape h4{color:#ead9c2;font-size:1rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:1rem}
+.rodape p,.rodape li{line-height:1.75}
+.rodape ul{list-style:none;padding:0;margin:0;display:grid;gap:.55rem}
+.rodape a{color:#d9c9ae;transition:color .25s ease,transform .25s ease;display:inline-block}
+.rodape a:hover{color:#fff;transform:translateX(3px)}
+.rodape .whats-link{background:#25d366;color:#fff;font-weight:850;padding:.7rem 1.2rem;border-radius:999px}
+.rodape .whats-link:hover{color:#fff;transform:translateY(-2px)}
+.rodape-base{max-width:80rem;margin:3rem auto 0;padding-top:1.5rem;border-top:1px solid rgba(234,217,194,.25);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.92rem}
+@media(max-width:900px){.rodape-grade{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.topo{margin:.6rem .6rem 0;border-radius:1.6rem;padding:.9rem 1rem}.topo nav{flex-wrap:wrap;border-radius:1.2rem}.topo nav a{padding:.45rem .8rem}.rodape{padding:3.5rem 6vw 6.5rem}.rodape-grade{grid-template-columns:1fr}.whats-flutuante{right:.9rem;bottom:.9rem;padding:.85rem 1.15rem}}
 </style>
 </head>
 <body>
@@ -250,7 +286,16 @@ img{max-width:100%}
   </div>
 </section>
 </main>
-<footer class="rodape">Resiay — Massoterapia &amp; Bem-Estar · Redefina o Relaxamento</footer>
+<footer class="rodape">
+  <div class="rodape-grade">
+    <div><h3>Resiay</h3><p>Massoterapia &amp; Bem-Estar. Redefina o Relaxamento com massagens terapêuticas e relaxantes, atendimento personalizado e planos mensais sem fidelidade.</p></div>
+    <div><h4>Navegação</h4><ul><li><a href="#inicio">Início</a></li><li><a href="#relinespas">Serviços</a></li><li><a href="#packages">Pacotes</a></li><li><a href="#planos">Planos de assinatura</a></li><li><a href="#assinar">Assinar agora</a></li></ul></div>
+    <div><h4>Atendimento</h4><ul><li><a class="whats-link" href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20as%20massagens%20e%20os%20planos." target="_blank" rel="noopener">Chamar no WhatsApp</a></li><li>Segunda a sábado, das 9h às 19h</li><li>contato@exemplo.com.br</li><li>Rua Exemplo, 123 — Centro, São Paulo/SP</li></ul></div>
+    <div><h4>Privacidade e segurança</h4><p>Seus dados são usados somente para a sua assinatura, agendamentos e contato pelo WhatsApp e e-mail. Não vendemos nem compartilhamos seus dados com terceiros para publicidade. O pagamento é feito em ambiente seguro do provedor de pagamento, sem guardar os dados do seu cartão neste site. Você pode pedir a correção ou a exclusão dos seus dados a qualquer momento pelo WhatsApp ou e-mail.</p></div>
+  </div>
+  <div class="rodape-base"><span>© 2026 Resiay — Massoterapia &amp; Bem-Estar. Todos os direitos reservados.</span><span>Planos sem fidelidade · Cancele quando quiser</span></div>
+</footer>
+<a class="whats-flutuante" href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20as%20massagens%20e%20os%20planos." target="_blank" rel="noopener" aria-label="Chamar no WhatsApp">WhatsApp</a>
 </div>
 
 <script>

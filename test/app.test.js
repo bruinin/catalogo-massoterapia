@@ -39,6 +39,8 @@ test("página inicial responde com as seções e headers de segurança", async (
     "Agendar agora",
     "Planos de assinatura",
     "Assinar agora",
+    "Privacidade e segurança",
+    "Chamar no WhatsApp",
   ]) {
     assert.ok(html.includes(trecho), `faltou: ${trecho}`);
   }
