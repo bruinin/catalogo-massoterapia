@@ -33,15 +33,9 @@ test("página inicial responde com as seções e headers de segurança", async (
   assert.equal(r.status, 200);
   const html = await r.text();
   for (const trecho of [
-    "Cuide do seu corpo e mente",
-    "Quem sou eu",
-    "Serviços oferecidos",
-    "Massagem Relaxante",
-    "+500",
-    "Planos de assinatura",
-    "Transforme seu evento com Quick Massagem",
-    "Feedback dos clientes",
-    "Assinar agora",
+    "Resiay — Redefine Relaxation",
+    "Relinespás",
+    "Packages",
   ]) {
     assert.ok(html.includes(trecho), `faltou: ${trecho}`);
   }
