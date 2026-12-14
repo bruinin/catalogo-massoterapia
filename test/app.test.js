@@ -1,0 +1,136 @@
+import { test, before, after } from "node:test";
+import assert from "node:assert/strict";
+import { createHmac } from "node:crypto";
+import { createServer } from "../src/server.js";
+import { hashPassword } from "../src/security.js";
+
+let server, base;
+
+before(async () => {
+  server = createServer({
+    databasePath: ":memory:",
+    env: {
+      STRIPE_SECRET_KEY: "",
+      STRIPE_WEBHOOK_SECRET: "whsec_teste",
+      ADMIN_PASSWORD_HASH: hashPassword("senha-de-teste-forte"),
+      SESSION_SECRET: "segredo-de-teste",
+    },
+  });
+  await new Promise((r) => server.listen(0, r));
+  base = `http://127.0.0.1:${server.address().port}`;
+});
+after(() => server.close());
+
+const post = (path, body, headers = {}) =>
+  fetch(base + path, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...headers },
+    body: typeof body === "string" ? body : JSON.stringify(body),
+  });
+
+test("página inicial responde com as seções e headers de segurança", async () => {
+  const r = await fetch(base + "/");
+  assert.equal(r.status, 200);
+  const html = await r.text();
+  for (const trecho of [
+    "Cuide do seu corpo e mente",
+    "Quem sou eu",
+    "Serviços oferecidos",
+    "Massagem Relaxante",
+    "+500",
+    "Planos de assinatura",
+    "Transforme seu evento com Quick Massagem",
+    "Feedback dos clientes",
+    "Assinar agora",
+  ]) {
+    assert.ok(html.includes(trecho), `faltou: ${trecho}`);
+  }
+  assert.match(r.headers.get("content-security-policy"), /default-src 'self'/);
+  assert.equal(r.headers.get("x-content-type-options"), "nosniff");
+  assert.equal(r.headers.get("x-frame-options"), "DENY");
+  assert.ok(r.headers.get("referrer-policy"));
+});
+
+test("cadastro de assinatura válido grava no banco", async () => {
+  const r = await post("/api/assinaturas", {
+    name: "Maria Teste",
+    email: "maria@exemplo.com",
+    phone: "(11) 98765-4321",
+    planId: "equilibrio",
+    consent: true,
+  });
+  assert.equal(r.status, 201);
+  const { id } = await r.json();
+  const row = server.db.prepare("SELECT * FROM subscriptions WHERE id = ?").get(id);
+  assert.equal(row.name, "Maria Teste");
+  assert.equal(row.plan_id, "equilibrio");
+  assert.equal(row.status, "aguardando_pagamento");
+});
+
+test("validação rejeita entrada inválida e robô (honeypot)", async () => {
+  const invalido = await post("/api/assinaturas", {
+    name: "M",
+    email: "nao-e-email",
+    phone: "123",
+    planId: "inexistente",
+    consent: false,
+  });
+  assert.equal(invalido.status, 400);
+
+  const robo = await post("/api/assinaturas", {
+    name: "Robo Teste",
+    email: "robo@exemplo.com",
+    phone: "11987654321",
+    planId: "essencial",
+    consent: true,
+    website: "http://spam.example",
+  });
+  assert.equal(robo.status, 400);
+});
+
+test("checkout sem chaves responde honestamente, sem fingir pagamento", async () => {
+  const cadastro = await post("/api/assinaturas", {
+    name: "Ana Teste",
+    email: "ana@exemplo.com",
+    phone: "11912345678",
+    planId: "essencial",
+    consent: true,
+  });
+  const { id } = await cadastro.json();
+  const r = await post("/api/checkout", { subscriptionId: id });
+  assert.equal(r.status, 503);
+  const body = await r.json();
+  assert.match(body.erro, /ainda não foi ativado/);
+  const row = server.db.prepare("SELECT status FROM subscriptions WHERE id = ?").get(id);
+  assert.equal(row.status, "aguardando_pagamento");
+});
+
+test("webhook rejeita assinatura inválida e aceita a válida", async () => {
+  const payload = JSON.stringify({ type: "checkout.session.completed", data: { object: { metadata: {} } } });
+  const ruim = await post("/api/webhooks/stripe", payload, { "stripe-signature": "t=1,v1=abc" });
+  assert.equal(ruim.status, 400);
+
+  const t = Math.floor(Date.now() / 1000);
+  const v1 = createHmac("sha256", "whsec_teste").update(`${t}.${payload}`).digest("hex");
+  const bom = await post("/api/webhooks/stripe", payload, { "stripe-signature": `t=${t},v1=${v1}` });
+  assert.equal(bom.status, 200);
+});
+
+test("admin exige senha e lista assinaturas após login", async () => {
+  const semLogin = await (await fetch(base + "/admin")).text();
+  assert.match(semLogin, /Área restrita/);
+  assert.doesNotMatch(semLogin, /Maria Teste/);
+
+  const login = await fetch(base + "/admin/login", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({ password: "senha-de-teste-forte" }),
+    redirect: "manual",
+  });
+  assert.equal(login.status, 303);
+  const cookie = login.headers.get("set-cookie");
+  assert.match(cookie, /HttpOnly/);
+
+  const painel = await (await fetch(base + "/admin", { headers: { Cookie: cookie.split(";")[0] } })).text();
+  assert.match(painel, /Maria Teste/);
+});
