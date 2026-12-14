@@ -51,7 +51,8 @@ test("página inicial responde com as seções e headers de segurança", async (
 
 test("planos abrem em página própria, fora da inicial", async () => {
   const home = await (await fetch(base + "/")).text();
-  assert.ok(!home.includes('<section class="planos"'), "planos não ficam na inicial");
+  assert.ok(home.includes('<section class="planos oculto"'), "aba de planos escondida na inicial");
+  assert.ok(home.includes("mostrarPlanos"), "clique em Planos troca a aba no mesmo arquivo");
   const r = await fetch(base + "/planos.html");
   assert.equal(r.status, 200);
   const html = await r.text();

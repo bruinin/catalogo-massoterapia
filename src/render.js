@@ -359,7 +359,24 @@ body{background:#17110d}.pagina{background:#17110d}
 
 // Página inicial: sem a seção de planos (ela abre em nova aba)
 export function renderHome() {
-  return renderPaginaCompleta().replace(/<section class="planos" id="planos">[\s\S]*?<\/section>\n<section class="final"/, '<section class="final"');
+  // Um arquivo só, duas abas: a inicial e a de planos. Clicar em Planos
+  // ou Agendar agora troca a aba aqui mesmo, sem abrir outro local.
+  let html = renderPaginaCompleta();
+  html = html.replace('<section class="planos" id="planos">', '<section class="planos oculto" id="planos">');
+  html = html.replace('</style>', '.oculto{display:none!important}</style>');
+  const script = `<script>
+(function(){
+ var planos=document.getElementById('planos');
+ var inicio=document.querySelectorAll('.hero,.relax,.pacotes,.final');
+ function mostrarPlanos(){inicio.forEach(function(el){el.classList.add('oculto');});planos.classList.remove('oculto');window.scrollTo({top:0,behavior:'smooth'});}
+ function mostrarInicio(){planos.classList.add('oculto');inicio.forEach(function(el){el.classList.remove('oculto');});}
+ document.querySelectorAll('a[href^="planos.html"]').forEach(function(a){a.addEventListener('click',function(ev){ev.preventDefault();mostrarPlanos();if(a.getAttribute('href').includes('#assinar')){setTimeout(function(){document.getElementById('assinar').scrollIntoView({behavior:'smooth'});},80);}});});
+ document.querySelectorAll('a[href="#inicio"],a[href="#relinespas"],a[href="#packages"]').forEach(function(a){a.addEventListener('click',function(){mostrarInicio();});});
+ if(location.hash==='#planos'||location.hash==='#assinar') mostrarPlanos();
+})();
+</script>
+</body>`;
+  return html.replace('</body>', script);
 }
 
 // Nova aba de planos: mesmo visual, página própria só com planos e assinatura
