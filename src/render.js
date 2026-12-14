@@ -43,54 +43,77 @@ export function renderHome() {
 <meta name="description" content="Resiay — Redefina o Relaxamento">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 50% -10%,#6b5a48 0,#241d17 34%,#100d0b 75%);color:#211711}
-.pagina{width:min(100%,920px);margin:0 auto;box-shadow:0 30px 90px rgba(0,0,0,.65);background:#ead9c2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#f3e7d3;color:#211711;font-size:1.05rem;line-height:1.6}
+.pagina{width:100%;margin:0;background:#ead9c2}
 h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:500;margin:0;line-height:1.08}
 a{text-decoration:none}
-.topo{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:1rem;padding:.85rem 4%;background:#14100d;color:#fff}
-.marca{color:#fff;font-size:1.35rem;letter-spacing:.02em}
+.topo{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:1.5rem;padding:1rem 5vw;background:#14100d;color:#fff}
+.marca{color:#fff;font-size:1.6rem;letter-spacing:.02em;font-family:Georgia,serif}
 .topo nav{margin:0 auto;display:flex;gap:1.4rem}
-.topo nav a{color:#e8dcc8;font-size:.82rem}
-.topo .direita{display:flex;align-items:center;gap:1rem;color:#e8dcc8;font-size:.82rem}
+.topo nav a{color:#e8dcc8;font-size:1rem;font-weight:600}
+.topo .direita{display:flex;align-items:center;gap:1.2rem;color:#e8dcc8;font-size:1rem;font-weight:600}
 .busca{background:none;border:0;color:#fff;font-size:1rem;cursor:pointer;padding:0}
 .hero{position:relative;display:grid;grid-template-columns:1.05fr .95fr;background:#14100d;color:#fff;overflow:hidden}
-.hero-texto{padding:12% 8% 14% 9%;align-self:center;position:relative;z-index:1}
-.hero h1{font-size:clamp(2.4rem,7.2vw,4.6rem)}
-.hero p{color:#d9c9ae;font-size:.86rem;line-height:1.7;max-width:22rem;margin:1.2rem 0 1.6rem}
-.botao{display:inline-block;border-radius:999px;padding:.65rem 1.5rem;font-size:.82rem;font-weight:650;cursor:pointer;border:1px solid #ead9c2}
+.hero-texto{padding:7rem 5vw 7rem 7vw;align-self:center;position:relative;z-index:1}
+.hero h1{font-size:clamp(3.2rem,7vw,6rem)}
+.hero p{color:#d9c9ae;font-size:1.15rem;line-height:1.75;max-width:34rem;margin:1.6rem 0 2.2rem}
+.botao{display:inline-block;border-radius:999px;padding:1rem 2.2rem;font-size:1.05rem;font-weight:700;cursor:pointer;border:2px solid #ead9c2}
 .botao-claro{background:#ead9c2;color:#211711}
 .botao-escuro{background:#17110d;color:#fff;border-color:#17110d}
 .botao-contorno{background:transparent;color:#fff}
-.hero img{width:100%;height:100%;min-height:24rem;object-fit:cover;object-position:center;display:block}
-.relax{display:grid;grid-template-columns:1.05fr .95fr;gap:5%;align-items:center;background:#ead9c2;padding:5.5% 6%}
+.hero img{width:100%;height:100%;min-height:38rem;object-fit:cover;object-position:center;display:block}
+.relax{display:grid;grid-template-columns:1.05fr .95fr;gap:4rem;align-items:center;background:#ead9c2;padding:6rem 7vw;max-width:90rem;margin:0 auto}
 .cartoes{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
 .cartao{background:#f7ecd9;border-radius:.9rem;overflow:hidden;color:#211711;display:block}
-.cartao img{width:100%;height:8.5rem;object-fit:cover;display:block}
-.cartao div{padding:.9rem .8rem 1.1rem;text-align:center}
-.cartao h3{font-size:1.05rem}
-.cartao p{font-size:.72rem;line-height:1.6;color:#6b5540;margin:.5rem 0 0}
-.relax h2{font-size:clamp(1.9rem,5.4vw,3.4rem);letter-spacing:.03em}
-.relax .texto p{font-size:.82rem;line-height:1.75;color:#5b4636;margin:1.1rem 0 1.4rem}
-.pacotes{background:#f3e7d3;padding:5.5% 6% 6%}
-.pacotes h2{text-align:center;font-size:clamp(1.5rem,4vw,2.3rem);letter-spacing:.14em;text-transform:uppercase;margin-bottom:2rem}
-.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.cartao img{width:100%;height:13rem;object-fit:cover;display:block}
+.cartao div{padding:1.4rem 1.2rem 1.6rem;text-align:center}
+.cartao h3{font-size:1.4rem}
+.cartao p{font-size:1rem;line-height:1.65;color:#6b5540;margin:.7rem 0 0}
+.relax h2{font-size:clamp(2.6rem,5.5vw,4.5rem);letter-spacing:.03em}
+.relax .texto p{font-size:1.12rem;line-height:1.8;color:#5b4636;margin:1.5rem 0 2rem;max-width:36rem}
+.pacotes{background:#f3e7d3;padding:6rem 7vw}
+.pacotes h2{text-align:center;font-size:clamp(2.2rem,4.5vw,3.4rem);letter-spacing:.14em;text-transform:uppercase;margin-bottom:3rem}
+.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;max-width:80rem;margin:0 auto}
 .pacote{color:#211711;display:block}
-.pacote img{width:100%;height:8rem;object-fit:cover;border-radius:.9rem;display:block}
-.pacote h3{text-align:center;font-size:1.15rem;margin:.9rem 0 .4rem}
-.pacote p{font-size:.72rem;line-height:1.6;color:#6b5540;text-align:center;margin:0}
+.pacote img{width:100%;height:13rem;object-fit:cover;border-radius:1rem;display:block}
+.pacote h3{text-align:center;font-size:1.6rem;margin:1.2rem 0 .5rem}
+.pacote p{font-size:1.02rem;line-height:1.65;color:#6b5540;text-align:center;margin:0}
 .final{position:relative;background:#17110d;color:#fff;overflow:hidden}
-.final img{width:100%;height:19rem;object-fit:cover;object-position:center;display:block}
-.final .texto{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:6% 7%;background:linear-gradient(90deg,rgba(10,7,5,.9) 0%,rgba(10,7,5,.55) 50%,transparent 80%)}
-.final h2{font-size:clamp(1.7rem,4.8vw,3rem);text-transform:uppercase;max-width:24rem}
-.final p{color:#d9c9ae;font-size:.8rem;line-height:1.7;max-width:22rem;margin:1rem 0 1.4rem}
+.final img{width:100%;height:32rem;object-fit:cover;object-position:center;display:block}
+.final .texto{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:5rem 7vw;background:linear-gradient(90deg,rgba(10,7,5,.9) 0%,rgba(10,7,5,.55) 50%,transparent 80%)}
+.final h2{font-size:clamp(2.4rem,5vw,4.2rem);text-transform:uppercase;max-width:38rem}
+.final p{color:#d9c9ae;font-size:1.12rem;line-height:1.75;max-width:34rem;margin:1.4rem 0 2rem}
+
+.planos{background:#ead9c2;padding:6rem 7vw}
+.planos h2{text-align:center;font-size:clamp(2.2rem,4.5vw,3.4rem);letter-spacing:.08em;text-transform:uppercase}
+.planos .intro{text-align:center;max-width:44rem;margin:1.2rem auto 3rem;font-size:1.12rem;color:#5b4636}
+.grade-planos{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;max-width:80rem;margin:0 auto 3.5rem;align-items:stretch}
+.plano{background:#fffaf2;border-radius:1.2rem;padding:2.4rem 2rem;display:flex;flex-direction:column;box-shadow:0 16px 45px rgba(60,35,15,.14);position:relative}
+.plano.destaque{background:#17110d;color:#fff;transform:scale(1.04)}
+.plano .selo{position:absolute;top:-1rem;left:50%;transform:translateX(-50%);background:#ead9c2;color:#211711;border-radius:999px;padding:.35rem 1.2rem;font-weight:800;font-size:.85rem;text-transform:uppercase;white-space:nowrap}
+.plano h3{font-size:1.8rem;text-align:center}
+.plano .preco{text-align:center;font-family:Georgia,serif;font-size:2.8rem;margin:1rem 0 0}
+.plano .sessoes{text-align:center;font-weight:750;text-transform:uppercase;letter-spacing:.06em;font-size:.9rem}
+.plano ul{flex:1;line-height:1.9;padding-left:1.3rem}
+.plano .botao{text-align:center;width:100%}
+.form{max-width:42rem;margin:0 auto;background:#fffaf2;border-radius:1.2rem;padding:2.6rem 2.2rem;display:grid;gap:1.1rem;box-shadow:0 16px 45px rgba(60,35,15,.14)}
+.form h3{font-size:2rem;text-align:center;text-transform:uppercase}
+.form p{text-align:center;color:#5b4636;margin:0}
+.form label{display:grid;gap:.4rem;font-weight:700}
+.form input,.form select{padding:1rem;border:2px solid #c9ae87;border-radius:.6rem;font-size:1.05rem;background:#fff;color:#211711;width:100%}
+.form .consent{grid-template-columns:auto 1fr;align-items:start;font-weight:500}
+.form .consent input{width:1.4rem;height:1.4rem}
+.form-msg{min-height:1.6rem;font-weight:700;text-align:center;margin:0}
+.rodape{background:#14100d;color:#d9c9ae;text-align:center;padding:2.4rem 7vw}
+@media(max-width:900px){.grade-planos{grid-template-columns:1fr}.plano.destaque{transform:none}}
 @media(max-width:640px){
- body{background:#100d0b}.pagina{width:100%;box-shadow:none}
- .topo{padding:.7rem 4%}.marca{font-size:1.1rem}.topo nav{gap:.7rem}.topo nav a{font-size:.7rem}.topo .direita{display:none}
- .hero-texto{padding:14% 6% 16% 8%}.hero h1{font-size:2rem}.hero p{font-size:.72rem}.hero img{min-height:17rem}
- .relax{gap:4%;padding:7% 4%}.cartoes{gap:.6rem}.cartao img{height:5.5rem}.cartao h3{font-size:.82rem}.cartao p{display:none}
- .relax h2{font-size:1.45rem}.relax .texto p{font-size:.7rem}
- .pacotes{padding:8% 4%}.grade{gap:.7rem}.pacote img{height:5rem}.pacote h3{font-size:.85rem}.pacote p{font-size:.62rem}
- .final img{height:15rem}.final h2{font-size:1.5rem}.final p{font-size:.68rem;max-width:15rem}
+ .topo{flex-wrap:wrap;gap:.4rem 1rem;padding:.9rem 5vw}.marca{font-size:1.35rem}.topo nav{order:3;flex:1 1 100%;margin:0;gap:1.2rem}.topo nav a{font-size:.95rem}.topo .direita{margin-left:auto;font-size:.95rem}
+ .hero{grid-template-columns:1fr}.hero-texto{padding:3.5rem 6vw 2.5rem}.hero h1{font-size:2.9rem}.hero p{font-size:1.05rem}.hero img{min-height:22rem}
+ .relax{grid-template-columns:1fr;gap:2.5rem;padding:4rem 6vw}.cartoes{gap:1rem}.cartao img{height:9rem}.cartao h3{font-size:1.15rem}.cartao p{font-size:.92rem}
+ .relax h2{font-size:2.4rem}.relax .texto p{font-size:1.05rem}
+ .pacotes,.planos{padding:4rem 6vw}.grade{grid-template-columns:1fr;gap:2.2rem}.pacote img{height:12rem}
+ .final img{height:26rem}.final .texto{padding:3rem 6vw}.final h2{font-size:2.2rem}.final p{font-size:1.02rem}
+ .form{padding:2rem 1.4rem}
 }
 </style>
 </head>
@@ -102,8 +125,9 @@ a{text-decoration:none}
     <a href="#inicio">Início</a>
     <a href="#relinespas">Serviços</a>
     <a href="#packages">Pacotes</a>
+    <a href="#planos">Planos</a>
   </nav>
-  <div class="direita"><a href="#packages" style="color:#e8dcc8">Agendar agora</a>
+  <div class="direita"><a href="#planos" style="color:#e8dcc8">Agendar agora</a>
   <button class="busca" type="button" aria-label="Buscar pacotes" onclick="document.getElementById('packages').scrollIntoView({behavior:'smooth'})">⌕</button></div>
 </header>
 <main>
@@ -111,7 +135,7 @@ a{text-decoration:none}
   <div class="hero-texto">
     <h1>Redefina o<br>Relaxamento</h1>
     <p>Massagens terapêuticas e relaxantes para aliviar tensões, reduzir o estresse e devolver o equilíbrio ao seu dia a dia.</p>
-    <a class="botao botao-claro" href="#packages">Agendar agora</a>
+    <a class="botao botao-claro" href="#planos">Agendar agora</a>
   </div>
   <img src="${FOTOS.hero}" alt="Mulher relaxando durante sessão de massoterapia">
 </section>
@@ -123,16 +147,43 @@ a{text-decoration:none}
   <div class="texto">
     <h2>RELAXE, RENOVE</h2>
     <p>Atendimento personalizado: antes de cada sessão, conversamos sobre suas dores, sua rotina e o que você espera do tratamento, para escolher a técnica ideal para o seu momento.</p>
-    <a class="botao botao-escuro" href="#packages">Agendar agora</a>
+    <a class="botao botao-escuro" href="#planos">Agendar agora</a>
   </div>
 </section>
 <section class="pacotes" id="packages">
   <h2>Pacotes</h2>
   <div class="grade">
-    <a class="pacote" href="#final"><img src="${FOTOS.pacote1}" alt="Pacote Essencial"><h3>Essencial</h3><p>Sessões para relaxar, aliviar tensões e cuidar do corpo e da mente.</p></a>
-    <a class="pacote" href="#final"><img src="${FOTOS.pacote2}" alt="Pacote Equilíbrio"><h3>Equilíbrio</h3><p>Cuidado contínuo, uma sessão por semana, sem fidelidade.</p></a>
-    <a class="pacote" href="#final"><img src="${FOTOS.pacote3}" alt="Pacote Intensivo"><h3>Intensivo</h3><p>Tratamento contínuo para rotina intensa de treinos e trabalho.</p></a>
+    <a class="pacote" href="#planos"><img src="${FOTOS.pacote1}" alt="Pacote Essencial"><h3>Essencial</h3><p>Sessões para relaxar, aliviar tensões e cuidar do corpo e da mente.</p></a>
+    <a class="pacote" href="#planos"><img src="${FOTOS.pacote2}" alt="Pacote Equilíbrio"><h3>Equilíbrio</h3><p>Cuidado contínuo, uma sessão por semana, sem fidelidade.</p></a>
+    <a class="pacote" href="#planos"><img src="${FOTOS.pacote3}" alt="Pacote Intensivo"><h3>Intensivo</h3><p>Tratamento contínuo para rotina intensa de treinos e trabalho.</p></a>
   </div>
+</section>
+
+<section class="planos" id="planos">
+  <h2>Planos de assinatura</h2>
+  <p class="intro">Cuidado contínuo custa menos que sessões avulsas — e você não precisa lembrar de agendar do zero todo mês. Assine pelo próprio site, sem fidelidade.</p>
+  <div class="grade-planos">
+    <article class="plano"><h3>Plano Essencial</h3><p class="preco">R$ 179<span style="font-size:1.1rem">/mês</span></p><p class="sessoes">2 sessões por mês</p><ul><li>Escolha entre as técnicas do catálogo</li><li>Agendamento prioritário pelo WhatsApp</li><li>Sem fidelidade: cancele quando quiser</li></ul><button type="button" class="botao botao-escuro" data-assinar="essencial">Assinar o Essencial</button></article>
+    <article class="plano destaque"><span class="selo">Mais escolhido</span><h3>Plano Equilíbrio</h3><p class="preco">R$ 319<span style="font-size:1.1rem">/mês</span></p><p class="sessoes">4 sessões por mês</p><ul><li>Uma sessão por semana</li><li>Avaliação inicial personalizada</li><li>Agendamento prioritário pelo WhatsApp</li><li>Sem fidelidade: cancele quando quiser</li></ul><button type="button" class="botao botao-claro" data-assinar="equilibrio">Assinar o Equilíbrio</button></article>
+    <article class="plano"><h3>Plano Intensivo</h3><p class="preco">R$ 559<span style="font-size:1.1rem">/mês</span></p><p class="sessoes">8 sessões por mês</p><ul><li>Duas sessões por semana</li><li>Horários preferenciais</li><li>Acompanhamento do progresso</li><li>Sem fidelidade: cancele quando quiser</li></ul><button type="button" class="botao botao-escuro" data-assinar="intensivo">Assinar o Intensivo</button></article>
+  </div>
+  <form id="assinar" class="form" novalidate>
+    <h3>Assinar agora</h3>
+    <p>Preencha seus dados e escolha o plano. Você será direcionada ao pagamento seguro para concluir a assinatura.</p>
+    <label>Nome completo<input name="name" type="text" autocomplete="name" required minlength="3" maxlength="80" placeholder="Seu nome"></label>
+    <label>E-mail<input name="email" type="email" autocomplete="email" required maxlength="120" placeholder="voce@email.com"></label>
+    <label>WhatsApp (com DDD)<input name="phone" type="tel" autocomplete="tel" required maxlength="20" placeholder="(11) 98765-4321"></label>
+    <label>Plano<select name="planId" required>
+      <option value="essencial">Plano Essencial — 2 sessões/mês — R$ 179/mês</option>
+      <option value="equilibrio">Plano Equilíbrio — 4 sessões/mês — R$ 319/mês</option>
+      <option value="intensivo">Plano Intensivo — 8 sessões/mês — R$ 559/mês</option>
+    </select></label>
+    <label class="consent"><input name="consent" type="checkbox" required><span>Autorizo o contato pelo WhatsApp e e-mail sobre minha assinatura e agendamentos.</span></label>
+    <label style="position:absolute;left:-9999px" aria-hidden="true">Não preencha<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+    <button type="submit" class="botao botao-escuro" style="width:100%">Confirmar assinatura</button>
+    <p id="form-msg" class="form-msg" role="status" aria-live="polite"></p>
+    <p>Seus dados ficam guardados com segurança e são usados só para a sua assinatura e agendamentos.</p>
+  </form>
 </section>
 <section class="final" id="final">
   <img src="${FOTOS.final}" alt="Sessão de massoterapia">
@@ -143,7 +194,24 @@ a{text-decoration:none}
   </div>
 </section>
 </main>
+<footer class="rodape">Resiay — Massoterapia &amp; Bem-Estar · Redefina o Relaxamento</footer>
 </div>
+
+<script>
+(function(){
+ var form=document.getElementById('assinar'); if(!form) return;
+ var msg=document.getElementById('form-msg'); var select=form.querySelector('select[name="planId"]');
+ document.querySelectorAll('[data-assinar]').forEach(function(b){b.addEventListener('click',function(){select.value=b.getAttribute('data-assinar');form.scrollIntoView({behavior:'smooth'});form.querySelector('input[name="name"]').focus({preventScroll:true});});});
+ form.addEventListener('submit',function(ev){ev.preventDefault();msg.textContent='Enviando seu cadastro…';
+  fetch('/api/assinaturas',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:form.name.value,email:form.email.value,phone:form.phone.value,planId:select.value,consent:form.consent.checked,website:form.website.value})})
+  .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j};});})
+  .then(function(res){if(!res.ok)throw new Error(res.j.erro||'Confira os dados e tente de novo.');msg.textContent=res.j.mensagem+' Abrindo o pagamento seguro…';
+   return fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({subscriptionId:res.j.id})}).then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j};});});})
+  .then(function(res){if(res.ok&&res.j.url){window.location.href=res.j.url;}else{msg.textContent=res.j.erro||'Cadastro guardado. Entraremos em contato pelo WhatsApp.';}})
+  .catch(function(e){msg.textContent=e.message||'Não foi possível enviar agora. Tente de novo.';});
+ });
+})();
+</script>
 </body>
 </html>`;
 }

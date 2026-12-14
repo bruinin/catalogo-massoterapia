@@ -37,6 +37,8 @@ test("página inicial responde com as seções e headers de segurança", async (
     "RELAXE, RENOVE",
     "Pacotes",
     "Agendar agora",
+    "Planos de assinatura",
+    "Assinar agora",
   ]) {
     assert.ok(html.includes(trecho), `faltou: ${trecho}`);
   }
