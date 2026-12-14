@@ -245,19 +245,18 @@ section[id]{scroll-margin-top:6rem}
 </head>
 <body>
 <div class="pagina">
-<header class="topo" id="inicio">
+<header class="topo">
   <a class="marca" href="#inicio">Resiay</a>
   <nav aria-label="Navegação principal">
     <a href="#inicio">Início</a>
     <a href="#relinespas">Serviços</a>
     <a href="#packages">Pacotes</a>
-    <a href="planos.html" target="_blank" rel="noopener">Planos</a>
   </nav>
-  <div class="direita"><a href="planos.html" target="_blank" rel="noopener" style="color:#e8dcc8">Agendar agora</a>
+  <div class="direita"><a href="planos.html" target="_blank" rel="noopener" style="color:#e8dcc8">Planos</a>
   <button class="busca" type="button" aria-label="Buscar pacotes" onclick="document.getElementById('packages').scrollIntoView({behavior:'smooth'})">⌕</button></div>
 </header>
 <main>
-<section class="hero">
+<section class="hero" id="inicio">
   <div class="hero-texto">
     <h1>Redefina o<br>Relaxamento</h1>
     <p>Massagens terapêuticas e relaxantes para aliviar tensões, reduzir o estresse e devolver o equilíbrio ao seu dia a dia.</p>
@@ -377,7 +376,7 @@ export function renderHome() {
  function mostrarPlanos(){inicio.forEach(function(el){el.classList.add('oculto');});planos.classList.remove('oculto');window.scrollTo({top:0,behavior:'smooth'});}
  function mostrarInicio(){planos.classList.add('oculto');inicio.forEach(function(el){el.classList.remove('oculto');});}
  document.querySelectorAll('a[href^="planos.html"]').forEach(function(a){a.addEventListener('click',function(ev){ev.preventDefault();mostrarPlanos();if(a.getAttribute('href').includes('#assinar')){setTimeout(function(){document.getElementById('assinar').scrollIntoView({behavior:'smooth'});},80);}});});
- document.querySelectorAll('a[href="#inicio"],a[href="#relinespas"],a[href="#packages"]').forEach(function(a){a.addEventListener('click',function(){mostrarInicio();});});
+ document.querySelectorAll('a[href="#inicio"],a[href="#relinespas"],a[href="#packages"]').forEach(function(a){a.addEventListener('click',function(ev){ev.preventDefault();mostrarInicio();var alvo=a.getAttribute('href');if(alvo==='#inicio'){window.scrollTo({top:0,behavior:'smooth'});}else{var el=document.querySelector(alvo);if(el)el.scrollIntoView({behavior:'smooth'});}});});
  if(location.hash==='#planos'||location.hash==='#assinar') mostrarPlanos();
 })();
 </script>

@@ -43,6 +43,9 @@ test("página inicial responde com as seções e headers de segurança", async (
   ]) {
     assert.ok(html.includes(trecho), `faltou: ${trecho}`);
   }
+  assert.ok(html.includes('<section class="hero" id="inicio">'), "Início aponta para a abertura, não para a barra fixa");
+  assert.ok(!html.includes('>Pacotes</a>\n    <a href="planos.html"'), "sem item Planos duplicado na navegação");
+  assert.ok(html.includes('style="color:#e8dcc8">Planos</a>'), "botão de cima virou Planos");
   assert.match(r.headers.get("content-security-policy"), /default-src 'self'/);
   assert.equal(r.headers.get("x-content-type-options"), "nosniff");
   assert.equal(r.headers.get("x-frame-options"), "DENY");
