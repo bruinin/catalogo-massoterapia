@@ -3,7 +3,6 @@
 (function () {
   var botao = document.getElementById("botao-tema");
   if (!botao) return;
-  var texto = document.getElementById("botao-tema-texto");
   var ordem = ["misto", "branco", "preto"];
   var rotulos = { misto: "Só branco", branco: "Só preto", preto: "Preto e branco" };
   var atual = "misto";
@@ -13,7 +12,7 @@
   } catch (e) { /* sem armazenamento, fica no padrão */ }
   function aplicar() {
     document.documentElement.setAttribute("data-tema", atual);
-    texto.textContent = rotulos[atual];
+    botao.title = rotulos[atual];
     botao.setAttribute("aria-label", "Mudar a cor do site para " + rotulos[atual].toLowerCase());
   }
   botao.addEventListener("click", function () {

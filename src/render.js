@@ -129,8 +129,8 @@ export function renderHome() {
     <a href="#servicos">Serviços</a>
     <a href="#planos">Planos</a>
     <a href="#feedback">Feedback</a>
-    <button type="button" class="botao-tema" id="botao-tema" aria-label="Mudar a cor do site para só branco"><span class="tema-icone" aria-hidden="true"></span><span id="botao-tema-texto">Só branco</span></button>
     <a class="botao botao-escuro botao-nav" href="#assinar">Assinar</a>
+    <button type="button" class="botao-tema" id="botao-tema" aria-label="Mudar a cor do site para só branco"><span class="tema-icone" aria-hidden="true"></span></button>
   </nav>
 </header>
 

@@ -22,13 +22,13 @@ a { color: #111; }
 .topo {
   position: sticky; top: 0; z-index: 10;
   display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; justify-content: space-between;
-  padding: .8rem 5vw; background: #fff; border-bottom: 2px solid #111;
+  padding: .45rem 4vw; background: #fff; border-bottom: 2px solid #111;
 }
 .marca { text-decoration: none; display: flex; flex-direction: column; line-height: 1.2; }
-.marca-nome { font-family: Georgia, serif; font-size: 1.35rem; letter-spacing: .06em; text-transform: uppercase; }
-.marca-sub { font-size: .8rem; letter-spacing: .18em; text-transform: uppercase; color: #444; }
-.topo nav { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; align-items: center; }
-.topo nav a { text-decoration: none; font-weight: 600; padding: .4rem .2rem; }
+.marca-nome { font-family: Georgia, serif; font-size: 1.05rem; letter-spacing: .06em; text-transform: uppercase; }
+.marca-sub { font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; color: #444; }
+.topo nav { display: flex; flex-wrap: wrap; gap: .2rem .9rem; align-items: center; }
+.topo nav a { text-decoration: none; font-weight: 600; font-size: .92rem; padding: .25rem .1rem; }
 .topo nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 .botao {
@@ -42,7 +42,7 @@ a { color: #111; }
 .botao-claro:hover { background: #111; color: #fff; }
 .botao-contorno-claro { background: transparent; color: #fff; border-color: #fff; }
 .botao-contorno-claro:hover { background: #fff; color: #111; }
-.botao-nav { padding: .5rem 1.2rem; color: #fff !important; }
+.botao-nav { padding: .35rem 1rem; font-size: .92rem; color: #fff !important; }
 .botao-nav:hover { color: #111 !important; text-decoration: none; }
 .botao-grande { width: 100%; font-size: 1.1rem; padding: 1rem; }
 
@@ -159,13 +159,13 @@ th { background: #111; color: #fff; }
 
 /* Botão de mudança de cor: só branco / só preto */
 .botao-tema {
-  display: inline-flex; align-items: center; gap: .5rem;
-  padding: .5rem 1rem; border: 2px solid #111; border-radius: 999px;
-  background: #fff; color: #111; font-weight: 700; font-size: .95rem; cursor: pointer;
+  display: inline-grid; place-items: center; flex: none;
+  width: 2.3rem; height: 2.3rem; padding: 0; border: 2px solid #111; border-radius: 50%;
+  background: #fff; color: #111; cursor: pointer;
 }
 .botao-tema:hover { background: #111; color: #fff; }
 .tema-icone {
-  width: 1rem; height: 1rem; border-radius: 50%; border: 2px solid currentColor;
+  width: 1.15rem; height: 1.15rem; border-radius: 50%; border: 2px solid currentColor;
   background: linear-gradient(90deg, #fff 50%, #111 50%);
 }
 html[data-tema="branco"] :is(body, .topo, .hero, .numeros, .evento, .evento-caixa, .rodape, .cartao, .plano, .form-assinatura, .depoimento, .botao, .botao-tema, .selo, .whats-flutuante, input, select, th) {
@@ -184,3 +184,15 @@ html[data-tema="preto"] :is(.cartao:hover, .botao:hover, .botao-tema:hover, .wha
 html[data-tema="preto"] .arte-svg :is(rect, path) { fill: #000 !important; stroke: #fff !important; }
 html[data-tema="preto"] :focus-visible { outline-color: #fff !important; }
 html[data-tema="preto"] .consentimento input { accent-color: #fff; }
+
+/* Topo compacto no celular: nome e navegação encaixados, sem ocupar a tela */
+@media (max-width: 640px) {
+  .topo { position: sticky; flex-wrap: wrap; gap: .15rem .5rem; padding: .4rem .8rem .35rem; }
+  .marca { flex: 1 1 auto; min-width: 0; padding-right: 8.5rem; }
+  .marca-nome { font-size: .92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .marca-sub { font-size: .55rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .topo nav { flex: 1 1 100%; flex-wrap: nowrap; gap: .9rem; }
+  .topo nav a { font-size: .84rem; padding: .15rem 0; white-space: nowrap; }
+  .botao-nav { position: absolute; top: .45rem; right: 3.4rem; padding: .32rem .8rem; font-size: .86rem; }
+  .botao-tema { position: absolute; top: .38rem; right: .8rem; width: 2.15rem; height: 2.15rem; }
+}
