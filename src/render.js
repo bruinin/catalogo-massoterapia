@@ -207,6 +207,22 @@ img{max-width:100%}
 .rodape-base{max-width:80rem;margin:3rem auto 0;padding-top:1.5rem;border-top:1px solid rgba(234,217,194,.25);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.92rem}
 @media(max-width:900px){.rodape-grade{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.topo{margin:.6rem .6rem 0;border-radius:1.6rem;padding:.9rem 1rem}.topo nav{flex-wrap:wrap;border-radius:1.2rem}.topo nav a{padding:.45rem .8rem}.rodape{padding:3.5rem 6vw 6.5rem}.rodape-grade{grid-template-columns:1fr}.whats-flutuante{right:.9rem;bottom:.9rem;padding:.85rem 1.15rem}}
+
+/* Barra de navegação nas cores do site: marrom escuro da abertura + bege das seções */
+body{background:#17110d}.pagina{background:#17110d}
+.topo{background:#241a12;border:1px solid rgba(234,217,194,.45);box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.topo nav{background:#ead9c2;border:1px solid #ead9c2}
+.topo nav a{color:#3a2a1c}
+.topo nav a:hover{background:#3a2a1c;color:#f3e7d3}
+.marca{color:#f3e7d3}
+.topo .direita a:first-child{background:#f3e7d3;color:#241a12!important;border:1px solid #f3e7d3}
+.busca{color:#ead9c2}
+.busca:hover{background:rgba(234,217,194,.2)}
+
+/* Botão flutuante só com o desenho do WhatsApp */
+.whats-flutuante{width:4.1rem;height:4.1rem;padding:0;justify-content:center;border-radius:50%}
+.whats-flutuante svg{width:2.15rem;height:2.15rem;fill:#fff;display:block}
+@media(max-width:640px){.whats-flutuante{width:3.8rem;height:3.8rem;padding:0}}
 </style>
 </head>
 <body>
@@ -295,7 +311,7 @@ img{max-width:100%}
   </div>
   <div class="rodape-base"><span>© 2026 Resiay — Massoterapia &amp; Bem-Estar. Todos os direitos reservados.</span><span>Planos sem fidelidade · Cancele quando quiser</span></div>
 </footer>
-<a class="whats-flutuante" href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20as%20massagens%20e%20os%20planos." target="_blank" rel="noopener" aria-label="Chamar no WhatsApp">WhatsApp</a>
+<a class="whats-flutuante" href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20as%20massagens%20e%20os%20planos." target="_blank" rel="noopener" aria-label="Chamar no WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.3.7 4.6 1.9 6.6L4 29l7.7-2c1.3.7 2.8 1 4.3 1 6.6 0 12-5.3 12-11.9C28 8.3 22.6 3 16 3zm0 21.7c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3c-.8-1.3-1.2-2.8-1.2-4.3 0-4.7 3.8-8.5 8.5-8.5s8.5 3.8 8.5 8.5-3.8 8.6-8.8 8.6zm4.7-6.4c-.3-.1-1.5-.8-1.8-.8-.2-.1-.4-.1-.6.1-.2.3-.7.8-.8 1-.2.2-.3.2-.6.1-2.6-1.3-4.3-2.3-6-5.2-.5-.8.5-.7 1.2-2.4.1-.2 0-.4 0-.6l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.2-.2 3.9 1.1 2.1 2.5 3.9 4.3 5.3 2.2 1.7 3.6 2 4.7 2.2.7.1 1.4-.1 1.9-.5.5-.4.8-1 .7-1.4-.1-.2-.3-.3-.6-.4z"/></svg></a>
 </div>
 
 <script>
