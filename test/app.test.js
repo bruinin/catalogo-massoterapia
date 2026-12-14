@@ -33,9 +33,10 @@ test("página inicial responde com as seções e headers de segurança", async (
   assert.equal(r.status, 200);
   const html = await r.text();
   for (const trecho of [
-    "Resiay — Redefine Relaxation",
-    "Relinespás",
-    "Packages",
+    "Resiay — Redefina o Relaxamento",
+    "RELAXE, RENOVE",
+    "Pacotes",
+    "Agendar agora",
   ]) {
     assert.ok(html.includes(trecho), `faltou: ${trecho}`);
   }
