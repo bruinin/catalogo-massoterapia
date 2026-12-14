@@ -235,6 +235,12 @@ body{background:#17110d}.pagina{background:#17110d}
 .whats-flutuante{background:transparent;box-shadow:0 18px 42px rgba(0,0,0,.32)}
 .whats-flutuante img{width:100%;height:100%;display:block;border-radius:50%}
 @media(max-width:640px){.topo{margin:0;border-radius:0;padding:.9rem 5vw}.topo nav{border-radius:0}}
+
+/* Navegação de cima fixa: continua aparecendo ao descer a página */
+.topo{position:fixed;top:0;left:0;right:0;z-index:50}
+.pagina{padding-top:5rem}
+section[id]{scroll-margin-top:6rem}
+@media(max-width:640px){.pagina{padding-top:11rem}section[id]{scroll-margin-top:12rem}}
 </style>
 </head>
 <body>
