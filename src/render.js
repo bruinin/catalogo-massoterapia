@@ -240,7 +240,43 @@ body{background:#17110d}.pagina{background:#17110d}
 .topo{position:fixed;top:0;left:0;right:0;z-index:50}
 .pagina{padding-top:5rem}
 section[id]{scroll-margin-top:6rem}
-@media(max-width:640px){.pagina{padding-top:11rem}section[id]{scroll-margin-top:12rem}}
+@media(max-width:640px){.pagina{padding-top:8rem}section[id]{scroll-margin-top:9rem}}
+
+/* Botão de cor no canto: só o desenho, metade branco e metade preto */
+.botao-tema{flex:none;width:2.6rem;height:2.6rem;padding:0;border-radius:50%;border:2px solid #fff;background:linear-gradient(90deg,#fff 50%,#000 50%);cursor:pointer;transition:transform .3s ease,box-shadow .3s ease}
+.botao-tema:hover{transform:translateY(-2px) scale(1.06);box-shadow:0 10px 24px rgba(0,0,0,.35)}
+
+/* Só branco: fundo branco, texto preto, fotos em preto e branco */
+html[data-tema="branco"] :is(body,.pagina,.topo,.hero,.relax,.pacotes,.planos,.final,.rodape,.cartao,.plano,.plano.destaque,.form){background:#fff!important;color:#111!important}
+html[data-tema="branco"] :is(h1,h2,h3,h4,p,li,label,span,.marca,.topo nav a,.rodape a,.cartao p,.pacote p,.relax .texto p,.planos .intro,.form p,.hero p,.final p){color:#111!important}
+html[data-tema="branco"] .topo{border-bottom:2px solid #111}
+html[data-tema="branco"] .topo nav a:hover{background:#111;color:#fff!important}
+html[data-tema="branco"] :is(.cartao,.plano,.form){border:2px solid #111;box-shadow:none}
+html[data-tema="branco"] :is(.botao,.topo .direita a:first-child,.rodape .whats-link){background:#111!important;color:#fff!important;border-color:#111!important}
+html[data-tema="branco"] .botao:hover{background:#fff!important;color:#111!important}
+html[data-tema="branco"] .plano .selo{background:#111;color:#fff;border:2px solid #111}
+html[data-tema="branco"] .form :is(input,select){background:#fff;color:#111;border-color:#111}
+html[data-tema="branco"] .final .texto{background:linear-gradient(90deg,rgba(255,255,255,.94) 0%,rgba(255,255,255,.72) 55%,transparent 85%)}
+html[data-tema="branco"] .busca{color:#111}
+html[data-tema="branco"] .botao-tema{border-color:#111}
+html[data-tema="branco"] img{filter:grayscale(1) contrast(1.05)}
+html[data-tema="branco"] .whats-flutuante img{filter:none}
+
+/* Só preto: fundo preto, texto branco, fotos em preto e branco */
+html[data-tema="preto"] :is(body,.pagina,.topo,.hero,.relax,.pacotes,.planos,.final,.rodape,.cartao,.plano,.plano.destaque,.form){background:#000!important;color:#fff!important}
+html[data-tema="preto"] :is(h1,h2,h3,h4,p,li,label,span,.marca,.topo nav a,.rodape a,.cartao p,.pacote p,.relax .texto p,.planos .intro,.form p,.hero p,.final p){color:#fff!important}
+html[data-tema="preto"] .topo{border-bottom:2px solid #fff}
+html[data-tema="preto"] .topo nav a:hover{background:#fff;color:#000!important}
+html[data-tema="preto"] :is(.cartao,.plano,.form){border:2px solid #fff;box-shadow:none}
+html[data-tema="preto"] :is(.botao,.topo .direita a:first-child,.rodape .whats-link){background:#fff!important;color:#000!important;border-color:#fff!important}
+html[data-tema="preto"] .botao:hover{background:#000!important;color:#fff!important}
+html[data-tema="preto"] .plano .selo{background:#fff;color:#000;border:2px solid #fff}
+html[data-tema="preto"] .form :is(input,select){background:#000;color:#fff;border-color:#fff}
+html[data-tema="preto"] .final .texto{background:linear-gradient(90deg,rgba(0,0,0,.94) 0%,rgba(0,0,0,.72) 55%,transparent 85%)}
+html[data-tema="preto"] .busca{color:#fff}
+html[data-tema="preto"] .botao-tema{border-color:#fff}
+html[data-tema="preto"] img{filter:grayscale(1) contrast(1.05)}
+html[data-tema="preto"] .whats-flutuante img{filter:none}
 </style>
 </head>
 <body>
@@ -253,7 +289,8 @@ section[id]{scroll-margin-top:6rem}
     <a href="#packages">Pacotes</a>
   </nav>
   <div class="direita"><a href="planos.html" target="_blank" rel="noopener" style="color:#e8dcc8">Planos</a>
-  <button class="busca" type="button" aria-label="Buscar pacotes" onclick="document.getElementById('packages').scrollIntoView({behavior:'smooth'})">⌕</button></div>
+  <button class="busca" type="button" aria-label="Buscar pacotes" onclick="document.getElementById('packages').scrollIntoView({behavior:'smooth'})">⌕</button>
+  <button class="botao-tema" id="botao-tema" type="button" aria-label="Mudar a cor do site para só branco" title="Branco e preto"></button></div>
 </header>
 <main>
 <section class="hero" id="inicio">
@@ -356,6 +393,19 @@ section[id]{scroll-margin-top:6rem}
  alvos.forEach(function(el){obs.observe(el);});
  var topo=document.querySelector('.topo');
  window.addEventListener('scroll',function(){topo.style.boxShadow=window.scrollY>24?'0 14px 34px rgba(0,0,0,.32)':'none';},{passive:true});
+})();
+</script>
+
+<script>
+(function(){
+ var ordem=['original','branco','preto'];
+ var rotulos={original:'Mudar a cor do site para só branco',branco:'Mudar a cor do site para só preto',preto:'Voltar às cores originais do site'};
+ var botao=document.getElementById('botao-tema'); if(!botao) return;
+ var atual='original';
+ try{var salvo=localStorage.getItem('resiay-tema'); if(ordem.includes(salvo)) atual=salvo;}catch(e){}
+ function aplicar(){if(atual==='original'){document.documentElement.removeAttribute('data-tema');}else{document.documentElement.setAttribute('data-tema',atual);}botao.setAttribute('aria-label',rotulos[atual]);try{localStorage.setItem('resiay-tema',atual);}catch(e){}}
+ botao.addEventListener('click',function(){atual=ordem[(ordem.indexOf(atual)+1)%ordem.length];aplicar();});
+ aplicar();
 })();
 </script>
 </body>
