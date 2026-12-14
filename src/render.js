@@ -246,7 +246,7 @@ section[id]{scroll-margin-top:6rem}
 .botao-tema{flex:none;width:2.6rem;height:2.6rem;padding:0;border-radius:50%;border:2px solid #fff;background:linear-gradient(90deg,#fff 50%,#000 50%);cursor:pointer;transition:transform .3s ease,box-shadow .3s ease}
 .botao-tema:hover{transform:translateY(-2px) scale(1.06);box-shadow:0 10px 24px rgba(0,0,0,.35)}
 
-/* Só branco: fundo branco, texto preto, fotos em preto e branco */
+/* Só branco: muda só a estrutura (fundo, letras e botões); fotos ficam coloridas */
 html[data-tema="branco"] :is(body,.pagina,.topo,.hero,.relax,.pacotes,.planos,.final,.rodape,.cartao,.plano,.plano.destaque,.form){background:#fff!important;color:#111!important}
 html[data-tema="branco"] :is(h1,h2,h3,h4,p,li,label,span,.marca,.topo nav a,.rodape a,.cartao p,.pacote p,.relax .texto p,.planos .intro,.form p,.hero p,.final p){color:#111!important}
 html[data-tema="branco"] .topo{border-bottom:2px solid #111}
@@ -259,10 +259,8 @@ html[data-tema="branco"] .form :is(input,select){background:#fff;color:#111;bord
 html[data-tema="branco"] .final .texto{background:linear-gradient(90deg,rgba(255,255,255,.94) 0%,rgba(255,255,255,.72) 55%,transparent 85%)}
 html[data-tema="branco"] .busca{color:#111}
 html[data-tema="branco"] .botao-tema{border-color:#111}
-html[data-tema="branco"] img{filter:grayscale(1) contrast(1.05)}
-html[data-tema="branco"] .whats-flutuante img{filter:none}
 
-/* Só preto: fundo preto, texto branco, fotos em preto e branco */
+/* Só preto: muda só a estrutura (fundo, letras e botões); fotos ficam coloridas */
 html[data-tema="preto"] :is(body,.pagina,.topo,.hero,.relax,.pacotes,.planos,.final,.rodape,.cartao,.plano,.plano.destaque,.form){background:#000!important;color:#fff!important}
 html[data-tema="preto"] :is(h1,h2,h3,h4,p,li,label,span,.marca,.topo nav a,.rodape a,.cartao p,.pacote p,.relax .texto p,.planos .intro,.form p,.hero p,.final p){color:#fff!important}
 html[data-tema="preto"] .topo{border-bottom:2px solid #fff}
@@ -275,8 +273,6 @@ html[data-tema="preto"] .form :is(input,select){background:#000;color:#fff;borde
 html[data-tema="preto"] .final .texto{background:linear-gradient(90deg,rgba(0,0,0,.94) 0%,rgba(0,0,0,.72) 55%,transparent 85%)}
 html[data-tema="preto"] .busca{color:#fff}
 html[data-tema="preto"] .botao-tema{border-color:#fff}
-html[data-tema="preto"] img{filter:grayscale(1) contrast(1.05)}
-html[data-tema="preto"] .whats-flutuante img{filter:none}
 </style>
 </head>
 <body>
