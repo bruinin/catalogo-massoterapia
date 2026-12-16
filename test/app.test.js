@@ -45,7 +45,7 @@ test("página inicial responde com as seções e headers de segurança", async (
   }
   assert.ok(html.includes('<section class="hero" id="inicio">'), "Início aponta para a abertura, não para a barra fixa");
   assert.ok(!html.includes('>Pacotes</a>\n    <a href="planos.html"'), "sem item Planos duplicado na navegação");
-  assert.ok(html.includes('style="color:#e8dcc8">Planos</a>'), "botão de cima virou Planos");
+  assert.ok(html.includes('style="color:#e8dcc8">Agendar agora</a>'), "botão de cima é Agendar agora, igual ao resto");
   assert.ok(html.includes('id="botao-tema"'), "botão de cor branco e preto no topo");
   assert.ok(html.includes('html[data-tema="branco"]') && html.includes('html[data-tema="preto"]'), "modos só branco e só preto");
   assert.ok(!html.includes("grayscale"), "fotos continuam coloridas nos modos branco e preto");

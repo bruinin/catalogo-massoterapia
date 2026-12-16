@@ -284,7 +284,7 @@ html[data-tema="preto"] .botao-tema{border-color:#fff}
     <a href="#relinespas">Serviços</a>
     <a href="#packages">Pacotes</a>
   </nav>
-  <div class="direita"><a href="planos.html" target="_blank" rel="noopener" style="color:#e8dcc8">Planos</a>
+  <div class="direita"><a href="planos.html" target="_blank" rel="noopener" style="color:#e8dcc8">Agendar agora</a>
   <button class="busca" type="button" aria-label="Buscar pacotes" onclick="document.getElementById('packages').scrollIntoView({behavior:'smooth'})">⌕</button>
   <button class="botao-tema" id="botao-tema" type="button" aria-label="Mudar a cor do site para só branco" title="Branco e preto"></button></div>
 </header>
