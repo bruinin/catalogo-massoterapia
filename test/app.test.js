@@ -37,6 +37,7 @@ test("página inicial responde com as seções e headers de segurança", async (
     "@ciene.massoterapeuta",
     "Protocolo 10",
     "Liberação Miofascial",
+    "Logo Espaço Lú Ramalho",
     "RELAXE, RENOVE",
     "Pacotes",
     "Agendar agora",

@@ -48,7 +48,9 @@ function renderPaginaCompleta() {
 h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:500;margin:0;line-height:1.08}
 a{text-decoration:none}
 .topo{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:1.5rem;padding:1rem 5vw;background:#14100d;color:#fff}
-.marca{color:#fff;font-size:1.6rem;letter-spacing:.02em;font-family:Georgia,serif}
+.marca{color:#fff;font-size:1.6rem;letter-spacing:.02em;font-family:Georgia,serif;display:flex;align-items:center;gap:.65rem}
+.marca img{width:2.9rem;height:2.9rem;border-radius:50%;background:#fff;object-fit:cover;flex:none}
+.logo-rodape{width:7.5rem;height:7.5rem;border-radius:50%;background:#fff;object-fit:cover;display:block;margin-bottom:1rem}
 .topo nav{margin:0 auto;display:flex;gap:1.4rem}
 .topo nav a{color:#e8dcc8;font-size:1rem;font-weight:600}
 .topo .direita{display:flex;align-items:center;gap:1.2rem;color:#e8dcc8;font-size:1rem;font-weight:600}
@@ -278,7 +280,7 @@ html[data-tema="preto"] .botao-tema{border-color:#fff}
 <body>
 <div class="pagina">
 <header class="topo">
-  <a class="marca" href="#inicio">Ciene</a>
+  <a class="marca" href="#inicio"><img src="${FOTOS.logo}" alt="Logo Espaço Lú Ramalho — Massoterapia, Saúde e Bem-estar">Ciene</a>
   <nav aria-label="Navegação principal">
     <a href="#inicio">Início</a>
     <a href="#relinespas">Serviços</a>
@@ -354,7 +356,7 @@ html[data-tema="preto"] .botao-tema{border-color:#fff}
 </main>
 <footer class="rodape">
   <div class="rodape-grade">
-    <div><h3>Ciene Massoterapeuta</h3><p>Bem-estar, beleza e autocuidado em SP. Massagem humanizada para dores físicas e emocionais, spa de pés, maca especial e Protocolo 10, com planos mensais sem fidelidade.</p></div>
+    <div><img class="logo-rodape" src="${FOTOS.logo}" alt="Logo Espaço Lú Ramalho — Massoterapia, Saúde e Bem-estar"><h3>Ciene Massoterapeuta</h3><p>Bem-estar, beleza e autocuidado em SP. Massagem humanizada para dores físicas e emocionais, spa de pés, maca especial e Protocolo 10, com planos mensais sem fidelidade.</p></div>
     <div><h4>Navegação</h4><ul><li><a href="#inicio">Início</a></li><li><a href="#relinespas">Serviços</a></li><li><a href="#packages">Pacotes</a></li><li><a href="planos.html" target="_blank" rel="noopener">Planos de assinatura</a></li><li><a href="planos.html#assinar" target="_blank" rel="noopener">Assinar agora</a></li></ul></div>
     <div><h4>Atendimento</h4><ul><li><a class="whats-link" href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20as%20massagens%20e%20os%20planos." target="_blank" rel="noopener">Chamar no WhatsApp</a></li><li><a href="https://www.instagram.com/ciene.massoterapeuta/" target="_blank" rel="noopener">Instagram: @ciene.massoterapeuta</a></li><li>Itaquaquecetuba/SP — endereço e horário a confirmar</li><li>Parcerias, eventos e marcas pelo Instagram</li></ul></div>
     <div><h4>Privacidade e segurança</h4><p>Seus dados são usados somente para a sua assinatura, agendamentos e contato pelo WhatsApp e e-mail. Não vendemos nem compartilhamos seus dados com terceiros para publicidade. O pagamento é feito em ambiente seguro do provedor de pagamento, sem guardar os dados do seu cartão neste site. Você pode pedir a correção ou a exclusão dos seus dados a qualquer momento pelo WhatsApp ou e-mail.</p></div>
