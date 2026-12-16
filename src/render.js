@@ -315,6 +315,33 @@ html[data-tema="preto"] .botao-tema{border-color:#fff}
  .whats-flutuante{right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom));width:3.6rem;height:3.6rem}
 }
 
+/* Modos claro/escuro sem contornos duros: linhas finas e sombras suaves */
+html[data-tema="branco"] .topo{border-bottom:1px solid #ececec;box-shadow:0 6px 24px rgba(0,0,0,.05)}
+html[data-tema="preto"] .topo{border-bottom:1px solid #1f1f1f;box-shadow:0 6px 24px rgba(0,0,0,.45)}
+html[data-tema="branco"] :is(.cartao,.plano,.form){border:1px solid #ececec;box-shadow:0 14px 38px rgba(0,0,0,.07)}
+html[data-tema="preto"] :is(.cartao,.plano,.form){border:1px solid #232323;box-shadow:0 14px 38px rgba(0,0,0,.5)}
+html[data-tema="branco"] .plano.destaque{border:1px solid #d9d9d9;box-shadow:0 20px 48px rgba(0,0,0,.12)}
+html[data-tema="preto"] .plano.destaque{border:1px solid #3a3a3a;box-shadow:0 20px 48px rgba(0,0,0,.65)}
+html[data-tema="branco"] :is(.botao,.topo .direita a:first-child,.rodape .whats-link,.voltar-planos){border:1px solid #111;background-image:none}
+html[data-tema="preto"] :is(.botao,.topo .direita a:first-child,.rodape .whats-link,.voltar-planos){border:1px solid #fff;background-image:none}
+html[data-tema="branco"] .botao:hover{background:#fff!important;color:#111!important;border-color:#d9d9d9}
+html[data-tema="preto"] .botao:hover{background:#000!important;color:#fff!important;border-color:#3a3a3a}
+html[data-tema="branco"] .plano .selo{border:none;box-shadow:0 8px 20px rgba(0,0,0,.16)}
+html[data-tema="preto"] .plano .selo{border:none;box-shadow:0 8px 20px rgba(0,0,0,.5)}
+html[data-tema="branco"] .form :is(input,select){border:1px solid #dcdcdc}
+html[data-tema="preto"] .form :is(input,select){border:1px solid #333}
+html[data-tema="branco"] .form :is(input,select):focus{border-color:#111;box-shadow:0 0 0 4px rgba(0,0,0,.08)}
+html[data-tema="preto"] .form :is(input,select):focus{border-color:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.14)}
+html[data-tema="branco"] .topo nav a:hover{background:#f2f2f2;color:#111!important}
+html[data-tema="preto"] .topo nav a:hover{background:#1c1c1c;color:#fff!important}
+html[data-tema="branco"] .botao-tema{border:1px solid #d9d9d9}
+html[data-tema="preto"] .botao-tema{border:1px solid #3a3a3a}
+html[data-tema="branco"] .rodape-base{border-top:1px solid #ececec}
+html[data-tema="preto"] .rodape-base{border-top:1px solid #232323}
+html[data-tema="branco"] :is(.cartao img,.pacote img,.hero img,.final img){border:none;outline:none}
+html[data-tema="preto"] :is(.cartao img,.pacote img,.hero img,.final img){border:none;outline:none}
+html[data-tema="branco"] .botao::after,html[data-tema="preto"] .botao::after{display:none}
+
 </style>
 </head>
 <body>
