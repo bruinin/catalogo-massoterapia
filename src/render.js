@@ -245,8 +245,8 @@ body{background:#17110d}.pagina{background:#17110d}
 section[id]{scroll-margin-top:6rem}
 @media(max-width:640px){.pagina{padding-top:8rem}section[id]{scroll-margin-top:9rem}}
 
-/* Botão de cor no canto: só o desenho, metade branco e metade preto */
-.botao-tema{flex:none;width:2.6rem;height:2.6rem;padding:0;border-radius:50%;border:2px solid #fff;background:linear-gradient(90deg,#fff 50%,#000 50%);cursor:pointer;transition:transform .3s ease,box-shadow .3s ease}
+/* Botão de cor no canto: só o desenho, metade branco e metade marrom do padrão */
+.botao-tema{flex:none;width:2.6rem;height:2.6rem;padding:0;border-radius:50%;border:2px solid #fff;background:linear-gradient(90deg,#fff 50%,#241a12 50%);cursor:pointer;transition:transform .3s ease,box-shadow .3s ease}
 .botao-tema:hover{transform:translateY(-2px) scale(1.06);box-shadow:0 10px 24px rgba(0,0,0,.35)}
 
 /* Só branco: muda só a estrutura (fundo, letras e botões); fotos ficam coloridas */
@@ -263,21 +263,7 @@ html[data-tema="branco"] .final .texto{background:linear-gradient(90deg,rgba(255
 html[data-tema="branco"] .busca{color:#111}
 html[data-tema="branco"] .botao-tema{border-color:#111}
 
-/* Só preto: muda só a estrutura (fundo, letras e botões); fotos ficam coloridas */
-html[data-tema="preto"] :is(body,.pagina,.topo,.hero,.relax,.pacotes,.planos,.final,.rodape,.cartao,.plano,.plano.destaque,.form){background:#000!important;color:#fff!important}
-html[data-tema="preto"] :is(h1,h2,h3,h4,p,li,label,span,.marca,.topo nav a,.rodape a,.cartao p,.pacote p,.relax .texto p,.planos .intro,.form p,.hero p,.final p){color:#fff!important}
-html[data-tema="preto"] .topo{border-bottom:2px solid #fff}
-html[data-tema="preto"] .topo nav a:hover{background:#fff;color:#000!important}
-html[data-tema="preto"] :is(.cartao,.plano,.form){border:2px solid #fff;box-shadow:none}
-html[data-tema="preto"] :is(.botao,.topo .direita a:first-child,.rodape .whats-link){background:#fff!important;color:#000!important;border-color:#fff!important}
-html[data-tema="preto"] .botao:hover{background:#000!important;color:#fff!important}
-html[data-tema="preto"] .plano .selo{background:#fff;color:#000;border:2px solid #fff}
-html[data-tema="preto"] .form :is(input,select){background:#000;color:#fff;border-color:#fff}
-html[data-tema="preto"] .final .texto{background:linear-gradient(90deg,rgba(0,0,0,.94) 0%,rgba(0,0,0,.72) 55%,transparent 85%)}
-html[data-tema="preto"] .busca{color:#fff}
 html[data-tema="branco"] .voltar-planos{background:#000;color:#fff;border-color:#000}
-html[data-tema="preto"] .voltar-planos{background:#fff;color:#000;border-color:#fff}
-html[data-tema="preto"] .botao-tema{border-color:#fff}
 /* Celular perfeitamente encaixado: maioria dos usuários */
 @media(max-width:640px){
  html,body{overflow-x:hidden}
@@ -317,31 +303,19 @@ html[data-tema="preto"] .botao-tema{border-color:#fff}
 
 /* Modos claro/escuro sem contornos duros: linhas finas e sombras suaves */
 html[data-tema="branco"] .topo{border-bottom:1px solid #ececec;box-shadow:0 6px 24px rgba(0,0,0,.05)}
-html[data-tema="preto"] .topo{border-bottom:1px solid #1f1f1f;box-shadow:0 6px 24px rgba(0,0,0,.45)}
 html[data-tema="branco"] :is(.cartao,.plano,.form){border:1px solid #ececec;box-shadow:0 14px 38px rgba(0,0,0,.07)}
-html[data-tema="preto"] :is(.cartao,.plano,.form){border:1px solid #232323;box-shadow:0 14px 38px rgba(0,0,0,.5)}
 html[data-tema="branco"] .plano.destaque{border:1px solid #d9d9d9;box-shadow:0 20px 48px rgba(0,0,0,.12)}
-html[data-tema="preto"] .plano.destaque{border:1px solid #3a3a3a;box-shadow:0 20px 48px rgba(0,0,0,.65)}
 html[data-tema="branco"] :is(.botao,.topo .direita a:first-child,.rodape .whats-link,.voltar-planos){border:1px solid #111;background-image:none}
-html[data-tema="preto"] :is(.botao,.topo .direita a:first-child,.rodape .whats-link,.voltar-planos){border:1px solid #fff;background-image:none}
 html[data-tema="branco"] .botao:hover{background:#fff!important;color:#111!important;border-color:#d9d9d9}
-html[data-tema="preto"] .botao:hover{background:#000!important;color:#fff!important;border-color:#3a3a3a}
 html[data-tema="branco"] .plano .selo{border:none;box-shadow:0 8px 20px rgba(0,0,0,.16)}
-html[data-tema="preto"] .plano .selo{border:none;box-shadow:0 8px 20px rgba(0,0,0,.5)}
 html[data-tema="branco"] .form :is(input,select){border:1px solid #dcdcdc}
-html[data-tema="preto"] .form :is(input,select){border:1px solid #333}
 html[data-tema="branco"] .form :is(input,select):focus{border-color:#111;box-shadow:0 0 0 4px rgba(0,0,0,.08)}
-html[data-tema="preto"] .form :is(input,select):focus{border-color:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.14)}
 html[data-tema="branco"] .topo nav a:hover{background:#f2f2f2;color:#111!important}
-html[data-tema="preto"] .topo nav a:hover{background:#1c1c1c;color:#fff!important}
 html[data-tema="branco"] .botao-tema{border:1px solid #d9d9d9}
-html[data-tema="preto"] .botao-tema{border:1px solid #3a3a3a}
 html[data-tema="branco"] .rodape-base{border-top:1px solid #ececec}
-html[data-tema="preto"] .rodape-base{border-top:1px solid #232323}
 html[data-tema="branco"] :is(.cartao img,.pacote img,.hero img,.final img){border:none;outline:none}
-html[data-tema="preto"] :is(.cartao img,.pacote img,.hero img,.final img){border:none;outline:none}
-html[data-tema="branco"] .botao::after,html[data-tema="preto"] .botao::after{display:none}
-html[data-tema="branco"] :is(.botao,.topo,.cartao,.plano,.form),html[data-tema="preto"] :is(.botao,.topo,.cartao,.plano,.form){transition:none}
+html[data-tema="branco"] .botao::after{display:none}
+html[data-tema="branco"] :is(.botao,.topo,.cartao,.plano,.form){transition:none}
 
 </style>
 </head>
@@ -474,8 +448,8 @@ html[data-tema="branco"] :is(.botao,.topo,.cartao,.plano,.form),html[data-tema="
 
 <script>
 (function(){
- var ordem=['original','branco','preto'];
- var rotulos={original:'Mudar a cor do site para só branco',branco:'Mudar a cor do site para só preto',preto:'Voltar às cores originais do site'};
+ var ordem=['original','branco'];
+ var rotulos={original:'Mudar a cor do site para só branco',branco:'Voltar às cores padrão do site'};
  var botao=document.getElementById('botao-tema'); if(!botao) return;
  var atual='original';
  try{var salvo=localStorage.getItem('resiay-tema'); if(ordem.includes(salvo)) atual=salvo;}catch(e){}
