@@ -341,6 +341,7 @@ html[data-tema="preto"] .rodape-base{border-top:1px solid #232323}
 html[data-tema="branco"] :is(.cartao img,.pacote img,.hero img,.final img){border:none;outline:none}
 html[data-tema="preto"] :is(.cartao img,.pacote img,.hero img,.final img){border:none;outline:none}
 html[data-tema="branco"] .botao::after,html[data-tema="preto"] .botao::after{display:none}
+html[data-tema="branco"] :is(.botao,.topo,.cartao,.plano,.form),html[data-tema="preto"] :is(.botao,.topo,.cartao,.plano,.form){transition:none}
 
 </style>
 </head>
