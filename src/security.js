@@ -1,14 +1,22 @@
 import { createHmac, randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
 
-export const securityHeaders = {
+export function securityHeaders(nonce = "") {
+  const inline = nonce ? ` 'nonce-${nonce}'` : "";
+  return {
   "Content-Security-Policy":
-    "default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self' https://checkout.stripe.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'",
+    `default-src 'self'; style-src 'self'${inline}; style-src-attr 'unsafe-inline'; script-src 'self'${inline}; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self' https://checkout.stripe.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'`,
   "X-Content-Type-Options": "nosniff",
   "Referrer-Policy": "strict-origin-when-cross-origin",
   "X-Frame-Options": "DENY",
   "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
   "Cross-Origin-Opener-Policy": "same-origin",
-};
+  "Cross-Origin-Resource-Policy": "same-origin",
+  };
+}
+
+export function hashIp(ip, secret = "catalogo") {
+  return createHmac("sha256", secret).update(String(ip || "")).digest("hex").slice(0, 32);
+}
 
 export function escapeHtml(value) {
   return String(value ?? "")

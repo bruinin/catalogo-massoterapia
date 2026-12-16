@@ -2,7 +2,7 @@ import { createServer as createHttpServer } from "node:http";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { randomUUID } from "node:crypto";
+import { randomUUID, randomBytes } from "node:crypto";
 import { site } from "../config/site.config.js";
 import { openDb } from "./db.js";
 import { renderHome, renderPlanos, renderAdmin, renderAdminLogin } from "./render.js";
@@ -14,13 +14,21 @@ import {
   createSessionToken,
   verifySessionToken,
   verifyStripeSignature,
+  hashIp,
 } from "./security.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const MAX_BODY = 32 * 1024;
 
 function send(res, status, body, type = "text/html; charset=utf-8", extra = {}) {
-  res.writeHead(status, { "Content-Type": type, ...securityHeaders, ...extra });
+  let nonce = "";
+  if (type.startsWith("text/html") && typeof body === "string") {
+    nonce = randomBytes(16).toString("base64");
+    body = body.replaceAll("<script>", `<script nonce="${nonce}">`).replaceAll("<style>", `<style nonce="${nonce}">`);
+  }
+  const hsts = process.env.NODE_ENV === "production"
+    ? { "Strict-Transport-Security": "max-age=31536000; includeSubDomains" } : {};
+  res.writeHead(status, { "Content-Type": type, ...securityHeaders(nonce), ...hsts, ...extra });
   res.end(body);
 }
 const sendJson = (res, status, obj, extra) =>
@@ -73,6 +81,17 @@ export function createServer(options = {}) {
   const planosHtml = renderPlanos();
 
   const adminAtivo = Boolean(env.ADMIN_PASSWORD_HASH && env.SESSION_SECRET);
+  const auditar = (event, subscriptionId, ip, detail = "") => {
+    try {
+      db.prepare("INSERT INTO audit_log (event, subscription_id, ip_hash, detail) VALUES (?, ?, ?, ?)")
+        .run(event, subscriptionId || null, hashIp(ip, env.SESSION_SECRET || "catalogo"), detail);
+    } catch {}
+  };
+  const origemValida = (req) => {
+    const origin = req.headers.origin;
+    if (!origin) return true;
+    try { return new URL(origin).host === req.headers.host; } catch { return false; }
+  };
   const sessaoValida = (req) =>
     adminAtivo && verifySessionToken(parseCookies(req).admin_session, env.SESSION_SECRET);
 
@@ -189,6 +208,11 @@ export function createServer(options = {}) {
         return sendJson(res, 200, { ok: true });
       }
 
+      if (req.method === "POST" && url.pathname.startsWith("/api/") && url.pathname !== "/api/webhooks/stripe") {
+        if (!origemValida(req)) return sendJson(res, 403, { erro: "Origem não autorizada." }, { "Cache-Control": "no-store" });
+        if (!String(req.headers["content-type"] || "").includes("application/json"))
+          return sendJson(res, 415, { erro: "Envie os dados em JSON." }, { "Cache-Control": "no-store" });
+      }
       if (req.method === "POST" && url.pathname === "/api/assinaturas") {
         if (!limiteAssinatura(ip)) {
           return sendJson(res, 429, { erro: "Muitas tentativas em pouco tempo. Aguarde alguns minutos e tente de novo." });
@@ -205,13 +229,15 @@ export function createServer(options = {}) {
 
         const id = randomUUID();
         db.prepare(
-          `INSERT INTO subscriptions (id, name, email, phone, plan_id, plan_name, price_cents)
-           VALUES (?, ?, ?, ?, ?, ?, ?)`
-        ).run(id, value.name, value.email, value.phone, value.plan.id, value.plan.nome, value.plan.precoCentavos);
+          `INSERT INTO subscriptions (id, name, email, phone, plan_id, plan_name, price_cents, consent_at, ip_hash)
+           VALUES (?, ?, ?, ?, ?, ?, ?, datetime('now'), ?)`
+        ).run(id, value.name, value.email, value.phone, value.plan.id, value.plan.nome, value.plan.precoCentavos,
+          hashIp(ip, env.SESSION_SECRET || "catalogo"));
+        auditar("assinatura_criada", id, ip, value.plan.id);
         return sendJson(res, 201, {
           id,
           mensagem: `Cadastro recebido, ${value.name.split(" ")[0]}! Plano ${value.plan.nome} reservado.`,
-        });
+        }, { "Cache-Control": "no-store" });
       }
 
       if (req.method === "POST" && url.pathname === "/api/checkout") return handleCheckout(req, res);
@@ -235,7 +261,7 @@ export function createServer(options = {}) {
         const token = createSessionToken(env.SESSION_SECRET);
         const seguro = env.NODE_ENV === "production" ? "; Secure" : "";
         res.writeHead(303, {
-          ...securityHeaders,
+          ...securityHeaders(),
           Location: "/admin",
           "Set-Cookie": `admin_session=${encodeURIComponent(token)}; HttpOnly; SameSite=Strict; Path=/admin; Max-Age=28800${seguro}`,
         });
@@ -243,7 +269,7 @@ export function createServer(options = {}) {
       }
       if (url.pathname === "/admin/logout" && req.method === "POST") {
         res.writeHead(303, {
-          ...securityHeaders,
+          ...securityHeaders(),
           Location: "/admin",
           "Set-Cookie": "admin_session=; HttpOnly; SameSite=Strict; Path=/admin; Max-Age=0",
         });

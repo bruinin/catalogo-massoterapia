@@ -278,6 +278,43 @@ html[data-tema="preto"] .busca{color:#fff}
 html[data-tema="branco"] .voltar-planos{background:#000;color:#fff;border-color:#000}
 html[data-tema="preto"] .voltar-planos{background:#fff;color:#000;border-color:#fff}
 html[data-tema="preto"] .botao-tema{border-color:#fff}
+/* Celular perfeitamente encaixado: maioria dos usuários */
+@media(max-width:640px){
+ html,body{overflow-x:hidden}
+ .pagina{padding-top:6.9rem}
+ section[id]{scroll-margin-top:7.4rem}
+ .topo{margin:0;border-radius:0;padding:.55rem 4vw .5rem;gap:.35rem .6rem;flex-wrap:wrap}
+ .marca{font-size:1.25rem;gap:.5rem}.marca img{width:2.35rem;height:2.35rem}
+ .topo .direita{margin-left:auto;gap:.55rem;font-size:.92rem}
+ .topo .direita a:first-child{padding:.55rem .95rem!important;min-height:2.75rem;display:inline-flex;align-items:center}
+ .busca{display:none}
+ .botao-tema{width:2.75rem;height:2.75rem;flex:none}
+ .topo nav{order:3;flex:1 1 100%;margin:0;justify-content:space-between;gap:.4rem}
+ .topo nav a{flex:1;text-align:center;padding:.55rem .4rem;min-height:2.75rem;display:inline-flex;align-items:center;justify-content:center}
+ .hero-texto{padding:2.2rem 6vw 2rem}.hero h1{font-size:2.55rem;line-height:1.08}
+ .hero img{height:19rem;min-height:0;width:100%;object-fit:cover;object-position:center 35%}
+ .botao{width:100%;justify-content:center;text-align:center}
+ .relax{padding:3rem 6vw;gap:2rem}
+ .cartoes{grid-template-columns:1fr;gap:1.2rem}
+ .cartao img{height:11.5rem;width:100%;object-fit:cover}
+ .cartao h3{font-size:1.3rem}.cartao p{font-size:1rem;line-height:1.55}
+ .pacotes,.planos{padding:3rem 6vw}
+ .pacotes h2,.planos h2{font-size:2.1rem}
+ .grade{gap:1.6rem}.pacote img{height:11rem;width:100%;object-fit:cover}
+ .grade-planos{gap:1.4rem;margin-bottom:2rem}
+ .plano{padding:1.8rem 1.4rem}
+ .form{padding:1.8rem 1.2rem;border-radius:1.4rem}
+ .form input,.form select{font-size:1rem;min-height:3.25rem;width:100%}
+ .voltar-planos{width:100%;text-align:center}
+ .final img{height:19rem;width:100%;object-fit:cover}
+ .final .texto{padding:2.4rem 6vw 3rem}
+ .rodape{padding:3rem 6vw 7rem;text-align:left}
+ .rodape-grade{grid-template-columns:1fr;gap:2rem}
+ .rodape-base{flex-direction:column;gap:.5rem}
+ .logo-rodape{width:6rem;height:6rem}
+ .whats-flutuante{right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom));width:3.6rem;height:3.6rem}
+}
+
 </style>
 </head>
 <body>

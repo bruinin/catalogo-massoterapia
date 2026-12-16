@@ -156,3 +156,20 @@ test("admin exige senha e lista assinaturas após login", async () => {
   const painel = await (await fetch(base + "/admin", { headers: { Cookie: cookie.split(";")[0] } })).text();
   assert.match(painel, /Maria Teste/);
 });
+
+test("celular encaixado e segurança reforçada com auditoria no banco", async () => {
+  const r = await fetch(base + "/");
+  const html = await r.text();
+  assert.ok(html.includes("Celular perfeitamente encaixado"), "reajuste de celular presente");
+  assert.match(r.headers.get("content-security-policy"), /script-src 'self' 'nonce-/);
+  assert.ok(html.includes('<script nonce="'), "scripts inline com nonce da CSP");
+  const cross = await post("/api/assinaturas",
+    { name: "Maria Teste", email: "maria@exemplo.com", phone: "11987654321", planId: "essencial", consent: true },
+    { Origin: "https://site-malicioso.example" });
+  assert.equal(cross.status, 403, "origem de outro site é recusada");
+  const row = server.db.prepare("SELECT consent_at, ip_hash FROM subscriptions ORDER BY created_at DESC LIMIT 1").get();
+  assert.ok(row.consent_at, "consentimento registrado no banco");
+  assert.ok(row.ip_hash && row.ip_hash.length === 32, "IP guardado só como hash");
+  const audit = server.db.prepare("SELECT COUNT(*) AS n FROM audit_log WHERE event = 'assinatura_criada'").get();
+  assert.ok(audit.n >= 1, "auditoria gravada no banco");
+});
