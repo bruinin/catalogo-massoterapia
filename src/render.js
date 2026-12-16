@@ -105,6 +105,7 @@ a{text-decoration:none}
 .form input,.form select{padding:1rem;border:2px solid #c9ae87;border-radius:.6rem;font-size:1.05rem;background:#fff;color:#211711;width:100%}
 .form .consent{grid-template-columns:auto 1fr;align-items:start;font-weight:500}
 .form .consent input{width:1.4rem;height:1.4rem}
+[hidden]{display:none!important}.voltar-planos{background:none;border:0;color:inherit;font:inherit;font-weight:700;cursor:pointer;padding:.4rem 0;margin-bottom:.5rem}
 .form-msg{min-height:1.6rem;font-weight:700;text-align:center;margin:0}
 .rodape{background:#14100d;color:#d9c9ae;text-align:center;padding:2.4rem 7vw}
 @media(max-width:900px){.grade-planos{grid-template-columns:1fr}.plano.destaque{transform:none}}
@@ -321,12 +322,16 @@ html[data-tema="preto"] .botao-tema{border-color:#fff}
 
 <section class="planos" id="planos">
   <h2>Planos de assinatura</h2>
+  <div id="lista-planos">
   <p class="intro">Cuidado contínuo custa menos que sessões avulsas — e você não precisa lembrar de agendar do zero todo mês. Assine pelo próprio site, sem fidelidade.</p>
   <div class="grade-planos">
     <article class="plano"><h3>Plano Essencial</h3><p class="preco">R$ 179<span style="font-size:1.1rem">/mês</span></p><p class="sessoes">2 sessões por mês</p><ul><li>Escolha entre as técnicas do catálogo</li><li>Agendamento prioritário pelo WhatsApp</li><li>Sem fidelidade: cancele quando quiser</li></ul><button type="button" class="botao botao-escuro" data-assinar="essencial">Assinar o Essencial</button></article>
     <article class="plano destaque"><span class="selo">Mais escolhido</span><h3>Plano Equilíbrio</h3><p class="preco">R$ 319<span style="font-size:1.1rem">/mês</span></p><p class="sessoes">4 sessões por mês</p><ul><li>Uma sessão por semana</li><li>Avaliação inicial personalizada</li><li>Agendamento prioritário pelo WhatsApp</li><li>Sem fidelidade: cancele quando quiser</li></ul><button type="button" class="botao botao-claro" data-assinar="equilibrio">Assinar o Equilíbrio</button></article>
     <article class="plano"><h3>Plano Intensivo</h3><p class="preco">R$ 559<span style="font-size:1.1rem">/mês</span></p><p class="sessoes">8 sessões por mês</p><ul><li>Duas sessões por semana</li><li>Horários preferenciais</li><li>Acompanhamento do progresso</li><li>Sem fidelidade: cancele quando quiser</li></ul><button type="button" class="botao botao-escuro" data-assinar="intensivo">Assinar o Intensivo</button></article>
   </div>
+  </div>
+  <div id="confirmar" hidden>
+  <button type="button" class="voltar-planos" id="voltar-planos">← Voltar aos planos</button>
   <form id="assinar" class="form" novalidate>
     <h3>Assinar agora</h3>
     <p>Preencha seus dados e escolha o plano. Você será direcionada ao pagamento seguro para concluir a assinatura.</p>
@@ -344,6 +349,7 @@ html[data-tema="preto"] .botao-tema{border-color:#fff}
     <p id="form-msg" class="form-msg" role="status" aria-live="polite"></p>
     <p>Seus dados ficam guardados com segurança e são usados só para a sua assinatura e agendamentos.</p>
   </form>
+  </div>
 </section>
 <section class="final" id="final">
   <img src="${FOTOS.final}" alt="Sessão de massoterapia">
@@ -370,7 +376,12 @@ html[data-tema="preto"] .botao-tema{border-color:#fff}
 (function(){
  var form=document.getElementById('assinar'); if(!form) return;
  var msg=document.getElementById('form-msg'); var select=form.querySelector('select[name="planId"]');
- document.querySelectorAll('[data-assinar]').forEach(function(b){b.addEventListener('click',function(){select.value=b.getAttribute('data-assinar');form.scrollIntoView({behavior:'smooth'});form.querySelector('input[name="name"]').focus({preventScroll:true});});});
+ var lista=document.getElementById('lista-planos'); var confirmar=document.getElementById('confirmar');
+ function abrirConfirmar(plano){if(plano)select.value=plano;lista.hidden=true;confirmar.hidden=false;form.classList.add('visivel');window.scrollTo({top:0,behavior:'smooth'});form.querySelector('input[name="name"]').focus({preventScroll:true});}
+ function fecharConfirmar(){confirmar.hidden=true;lista.hidden=false;window.scrollTo({top:0,behavior:'smooth'});}
+ window.abrirConfirmarAssinatura=abrirConfirmar;
+ document.querySelectorAll('[data-assinar]').forEach(function(b){b.addEventListener('click',function(){abrirConfirmar(b.getAttribute('data-assinar'));});});
+ document.getElementById('voltar-planos').addEventListener('click',fecharConfirmar);
  form.addEventListener('submit',function(ev){ev.preventDefault();msg.textContent='Enviando seu cadastro…';
   fetch('/api/assinaturas',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:form.name.value,email:form.email.value,phone:form.phone.value,planId:select.value,consent:form.consent.checked,website:form.website.value})})
   .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j};});})
@@ -423,7 +434,7 @@ export function renderHome() {
  var inicio=document.querySelectorAll('.hero,.relax,.pacotes,.final');
  function mostrarPlanos(){inicio.forEach(function(el){el.classList.add('oculto');});planos.classList.remove('oculto');window.scrollTo({top:0,behavior:'smooth'});}
  function mostrarInicio(){planos.classList.add('oculto');inicio.forEach(function(el){el.classList.remove('oculto');});}
- document.querySelectorAll('a[href^="planos.html"]').forEach(function(a){a.addEventListener('click',function(ev){ev.preventDefault();mostrarPlanos();if(a.getAttribute('href').includes('#assinar')){setTimeout(function(){document.getElementById('assinar').scrollIntoView({behavior:'smooth'});},80);}});});
+ document.querySelectorAll('a[href^="planos.html"]').forEach(function(a){a.addEventListener('click',function(ev){ev.preventDefault();mostrarPlanos();if(a.getAttribute('href').includes('#assinar')){setTimeout(function(){if(window.abrirConfirmarAssinatura)window.abrirConfirmarAssinatura();document.getElementById('assinar').scrollIntoView({behavior:'smooth'});},80);}});});
  document.querySelectorAll('a[href="#inicio"],a[href="#relinespas"],a[href="#packages"]').forEach(function(a){a.addEventListener('click',function(ev){ev.preventDefault();mostrarInicio();var alvo=a.getAttribute('href');if(alvo==='#inicio'){window.scrollTo({top:0,behavior:'smooth'});}else{var el=document.querySelector(alvo);if(el)el.scrollIntoView({behavior:'smooth'});}});});
  if(location.hash==='#planos'||location.hash==='#assinar') mostrarPlanos();
 })();

@@ -38,6 +38,8 @@ test("página inicial responde com as seções e headers de segurança", async (
     "Protocolo 10",
     "Liberação Miofascial",
     "Logo Espaço Lú Ramalho",
+    'id="confirmar" hidden',
+    "Voltar aos planos",
     "RELAXE, RENOVE",
     "Pacotes",
     "Agendar agora",
