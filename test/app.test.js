@@ -10,8 +10,8 @@ before(async () => {
   server = createServer({
     databasePath: ":memory:",
     env: {
-      STRIPE_SECRET_KEY: "",
-      STRIPE_WEBHOOK_SECRET: "whsec_teste",
+      ASAAS_API_KEY: "",
+      ASAAS_WEBHOOK_TOKEN: "token-webhook-teste",
       ADMIN_PASSWORD_HASH: hashPassword("senha-de-teste-forte"),
       SESSION_SECRET: "segredo-de-teste",
     },
@@ -127,15 +127,65 @@ test("checkout sem chaves responde honestamente, sem fingir pagamento", async ()
   assert.equal(row.status, "aguardando_pagamento");
 });
 
-test("webhook rejeita assinatura inválida e aceita a válida", async () => {
-  const payload = JSON.stringify({ type: "checkout.session.completed", data: { object: { metadata: {} } } });
-  const ruim = await post("/api/webhooks/stripe", payload, { "stripe-signature": "t=1,v1=abc" });
-  assert.equal(ruim.status, 400);
-
-  const t = Math.floor(Date.now() / 1000);
-  const v1 = createHmac("sha256", "whsec_teste").update(`${t}.${payload}`).digest("hex");
-  const bom = await post("/api/webhooks/stripe", payload, { "stripe-signature": `t=${t},v1=${v1}` });
+test("webhook do Asaas exige token e ativa a assinatura no pagamento confirmado", async () => {
+  const cadastro = await post("/api/assinaturas", {
+    name: "Bia Teste", email: "bia@exemplo.com", phone: "11912345678",
+    planId: "equilibrio", consent: true,
+  });
+  const { id } = await cadastro.json();
+  const payload = { event: "PAYMENT_CONFIRMED", payment: { id: "pay_1", externalReference: id } };
+  const ruim = await post("/api/webhooks/asaas", payload, { "asaas-access-token": "errado" });
+  assert.equal(ruim.status, 401);
+  const bom = await post("/api/webhooks/asaas", payload, { "asaas-access-token": "token-webhook-teste" });
   assert.equal(bom.status, 200);
+  const row = server.db.prepare("SELECT status FROM subscriptions WHERE id = ?").get(id);
+  assert.equal(row.status, "ativa");
+});
+
+test("checkout no Asaas cria cliente, assinatura mensal e devolve a página de pagamento", async () => {
+  const chamadas = [];
+  const fetchFalso = async (url, opts) => {
+    chamadas.push({ url, body: opts.body ? JSON.parse(opts.body) : null, token: opts.headers.access_token });
+    const responder = (obj) => ({ ok: true, status: 200, json: async () => obj });
+    if (url.endsWith("/customers")) return responder({ id: "cus_1" });
+    if (url.endsWith("/subscriptions")) return responder({ id: "sub_1" });
+    if (url.includes("/subscriptions/sub_1/payments"))
+      return responder({ data: [{ id: "pay_1", invoiceUrl: "https://www.asaas.com/i/teste" }] });
+    throw new Error("url inesperada " + url);
+  };
+  const srv = createServer({
+    databasePath: ":memory:",
+    fetchImpl: fetchFalso,
+    env: { ASAAS_API_KEY: "chave-teste", ASAAS_ENV: "sandbox", ASAAS_WEBHOOK_TOKEN: "t" },
+  });
+  await new Promise((r) => srv.listen(0, r));
+  try {
+    const b = `http://127.0.0.1:${srv.address().port}`;
+    const cad = await fetch(b + "/api/assinaturas", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: "Cida Teste", email: "cida@exemplo.com", phone: "11912345678", planId: "essencial", consent: true }),
+    });
+    const { id } = await cad.json();
+    const cpfRuim = await fetch(b + "/api/checkout", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ subscriptionId: id, cpf: "111.111.111-11" }),
+    });
+    assert.equal(cpfRuim.status, 400, "CPF inválido é recusado antes do Asaas");
+    const r = await fetch(b + "/api/checkout", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ subscriptionId: id, cpf: "529.982.247-25" }),
+    });
+    assert.equal(r.status, 200);
+    assert.equal((await r.json()).url, "https://www.asaas.com/i/teste");
+    const assinatura = chamadas.find((c) => c.url.endsWith("/subscriptions"));
+    assert.equal(assinatura.body.billingType, "UNDEFINED", "pessoa escolhe cartão, Pix ou boleto");
+    assert.equal(assinatura.body.cycle, "MONTHLY");
+    assert.equal(assinatura.body.value, 179);
+    assert.ok(chamadas.every((c) => c.token === "chave-teste"), "chave vai só do servidor para o Asaas");
+    const row = srv.db.prepare("SELECT status, asaas_subscription_id FROM subscriptions WHERE id = ?").get(id);
+    assert.equal(row.status, "checkout_criado");
+    assert.equal(row.asaas_subscription_id, "sub_1");
+  } finally { srv.close(); }
 });
 
 test("admin exige senha e lista assinaturas após login", async () => {

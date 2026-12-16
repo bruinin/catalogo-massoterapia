@@ -2,9 +2,10 @@ import { createServer as createHttpServer } from "node:http";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { randomUUID, randomBytes } from "node:crypto";
+import { randomUUID, randomBytes, timingSafeEqual } from "node:crypto";
 import { site } from "../config/site.config.js";
 import { openDb } from "./db.js";
+import { criarAssinaturaAsaas, cpfValido } from "./asaas.js";
 import { renderHome, renderPlanos, renderAdmin, renderAdminLogin } from "./render.js";
 import {
   securityHeaders,
@@ -13,7 +14,6 @@ import {
   verifyPassword,
   createSessionToken,
   verifySessionToken,
-  verifyStripeSignature,
   hashIp,
 } from "./security.js";
 
@@ -104,80 +104,65 @@ export function createServer(options = {}) {
     }
     const sub = db.prepare("SELECT * FROM subscriptions WHERE id = ?").get(String(body?.subscriptionId || ""));
     if (!sub) return sendJson(res, 404, { erro: "Assinatura não encontrada." });
+    if (sub.invoice_url) return sendJson(res, 200, { url: sub.invoice_url });
 
-    // Sem chave do provedor, respondemos com honestidade: nada de fingir
+    // Sem a chave do Asaas, respondemos com honestidade: nada de fingir
     // pagamento. O cadastro já está guardado no banco.
-    if (!env.STRIPE_SECRET_KEY) {
+    if (!env.ASAAS_API_KEY) {
       return sendJson(res, 503, {
-        erro: "O pagamento online ainda não foi ativado neste site. Seu cadastro já ficou guardado — entraremos em contato pelo WhatsApp para concluir sua assinatura.",
+        erro: "O pagamento online pelo Asaas ainda não foi ativado neste site. Seu cadastro já ficou guardado — entraremos em contato pelo WhatsApp para concluir sua assinatura.",
         pagamentoAtivo: false,
       });
     }
-
-    const appUrl = (env.APP_URL || site.urlPublica).replace(/\/$/, "");
-    const params = new URLSearchParams({
-      mode: "subscription",
-      customer_email: sub.email,
-      success_url: `${appUrl}/?assinatura=sucesso#planos`,
-      cancel_url: `${appUrl}/?assinatura=cancelada#planos`,
-      "line_items[0][quantity]": "1",
-      "line_items[0][price_data][currency]": "brl",
-      "line_items[0][price_data][unit_amount]": String(sub.price_cents),
-      "line_items[0][price_data][recurring][interval]": "month",
-      "line_items[0][price_data][product_data][name]": `Plano ${sub.plan_name} — ${site.marca}`,
-      "metadata[subscription_id]": sub.id,
-      "subscription_data[metadata][subscription_id]": sub.id,
-    });
+    const cpf = String(body?.cpf || "").replace(/\D/g, "");
+    if (!cpfValido(cpf)) {
+      return sendJson(res, 400, { erro: "Informe um CPF válido para a cobrança do Asaas." });
+    }
     try {
-      const resp = await fetch("https://api.stripe.com/v1/checkout/sessions", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${env.STRIPE_SECRET_KEY}`,
-          "Content-Type": "application/x-www-form-urlencoded",
-        },
-        body: params,
-      });
-      const data = await resp.json();
-      if (!resp.ok || !data.url) {
-        return sendJson(res, 502, { erro: "Não foi possível iniciar o pagamento agora. Tente de novo em instantes ou fale pelo WhatsApp." });
-      }
+      const fetchImpl = options.fetchImpl || fetch;
+      const r = await criarAssinaturaAsaas(env, fetchImpl, sub, cpf);
+      if (!r.invoiceUrl) throw new Error("sem invoiceUrl");
       db.prepare(
-        "UPDATE subscriptions SET status = 'checkout_criado', stripe_session_id = ?, updated_at = datetime('now') WHERE id = ?"
-      ).run(data.id, sub.id);
-      return sendJson(res, 200, { url: data.url });
-    } catch {
-      return sendJson(res, 502, { erro: "Não foi possível iniciar o pagamento agora. Tente de novo em instantes ou fale pelo WhatsApp." });
+        `UPDATE subscriptions SET status = 'checkout_criado', asaas_customer_id = ?,
+         asaas_subscription_id = ?, asaas_payment_id = ?, invoice_url = ?,
+         updated_at = datetime('now') WHERE id = ?`
+      ).run(r.customerId, r.subscriptionId, r.paymentId, r.invoiceUrl, sub.id);
+      auditar("checkout_asaas_criado", sub.id, req.socket.remoteAddress || "", r.subscriptionId);
+      return sendJson(res, 200, { url: r.invoiceUrl });
+    } catch (err) {
+      console.error("Asaas:", err.message);
+      return sendJson(res, 502, { erro: "Não foi possível abrir o pagamento no Asaas agora. Tente de novo em instantes ou fale pelo WhatsApp." });
     }
   }
 
-  async function handleWebhook(req, res) {
-    const raw = await readBody(req);
-    if (!env.STRIPE_WEBHOOK_SECRET) {
-      return sendJson(res, 503, { erro: "Webhook de pagamento ainda não configurado." });
+  async function handleWebhookAsaas(req, res) {
+    if (!env.ASAAS_WEBHOOK_TOKEN) {
+      return sendJson(res, 503, { erro: "Webhook do Asaas ainda não configurado." });
     }
-    if (!verifyStripeSignature(raw, req.headers["stripe-signature"], env.STRIPE_WEBHOOK_SECRET)) {
-      return sendJson(res, 400, { erro: "Assinatura do webhook inválida." });
+    const token = String(req.headers["asaas-access-token"] || "");
+    const a = Buffer.from(token), b = Buffer.from(env.ASAAS_WEBHOOK_TOKEN);
+    if (a.length !== b.length || !timingSafeEqual(a, b)) {
+      return sendJson(res, 401, { erro: "Token do webhook inválido." });
     }
     let event;
     try {
-      event = JSON.parse(raw);
+      event = JSON.parse(await readBody(req));
     } catch {
       return sendJson(res, 400, { erro: "Evento inválido." });
     }
-    const obj = event?.data?.object || {};
-    const subId = obj?.metadata?.subscription_id;
-    if (event.type === "checkout.session.completed" && subId) {
-      db.prepare(
-        "UPDATE subscriptions SET status = 'ativa', stripe_subscription_id = ?, updated_at = datetime('now') WHERE id = ?"
-      ).run(obj.subscription || null, subId);
-    } else if (event.type === "customer.subscription.deleted" && obj.id) {
-      db.prepare(
-        "UPDATE subscriptions SET status = 'cancelada', updated_at = datetime('now') WHERE stripe_subscription_id = ?"
-      ).run(obj.id);
-    } else if (event.type === "invoice.payment_failed" && obj.subscription) {
-      db.prepare(
-        "UPDATE subscriptions SET status = 'pagamento_falhou', updated_at = datetime('now') WHERE stripe_subscription_id = ?"
-      ).run(obj.subscription);
+    const pay = event?.payment || {};
+    const subId = pay.externalReference ||
+      db.prepare("SELECT id FROM subscriptions WHERE asaas_subscription_id = ?").get(pay.subscription || "")?.id;
+    if (subId) {
+      if (["PAYMENT_CONFIRMED", "PAYMENT_RECEIVED"].includes(event.event)) {
+        db.prepare("UPDATE subscriptions SET status = 'ativa', asaas_payment_id = ?, updated_at = datetime('now') WHERE id = ?")
+          .run(pay.id || null, subId);
+      } else if (["PAYMENT_OVERDUE", "PAYMENT_CREDIT_CARD_CAPTURE_REFUSED", "PAYMENT_REPROVED_BY_RISK_ANALYSIS"].includes(event.event)) {
+        db.prepare("UPDATE subscriptions SET status = 'pagamento_falhou', updated_at = datetime('now') WHERE id = ?").run(subId);
+      } else if (event.event === "SUBSCRIPTION_DELETED") {
+        db.prepare("UPDATE subscriptions SET status = 'cancelada', updated_at = datetime('now') WHERE id = ?").run(subId);
+      }
+      auditar(`webhook_asaas_${String(event.event || "").toLowerCase()}`, subId, req.socket.remoteAddress || "");
     }
     return sendJson(res, 200, { recebido: true });
   }
@@ -208,7 +193,7 @@ export function createServer(options = {}) {
         return sendJson(res, 200, { ok: true });
       }
 
-      if (req.method === "POST" && url.pathname.startsWith("/api/") && url.pathname !== "/api/webhooks/stripe") {
+      if (req.method === "POST" && url.pathname.startsWith("/api/") && url.pathname !== "/api/webhooks/asaas") {
         if (!origemValida(req)) return sendJson(res, 403, { erro: "Origem não autorizada." }, { "Cache-Control": "no-store" });
         if (!String(req.headers["content-type"] || "").includes("application/json"))
           return sendJson(res, 415, { erro: "Envie os dados em JSON." }, { "Cache-Control": "no-store" });
@@ -241,7 +226,7 @@ export function createServer(options = {}) {
       }
 
       if (req.method === "POST" && url.pathname === "/api/checkout") return handleCheckout(req, res);
-      if (req.method === "POST" && url.pathname === "/api/webhooks/stripe") return handleWebhook(req, res);
+      if (req.method === "POST" && url.pathname === "/api/webhooks/asaas") return handleWebhookAsaas(req, res);
 
       if (url.pathname === "/admin" && req.method === "GET") {
         if (!adminAtivo) {

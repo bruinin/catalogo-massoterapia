@@ -24,23 +24,28 @@ npm test               # roda a bateria de testes
 
 ## Como funciona a assinatura
 
-1. A cliente escolhe o plano e preenche nome, e-mail e WhatsApp no site.
+1. A cliente escolhe o plano e preenche nome, e-mail, CPF e WhatsApp no site.
 2. O cadastro é validado no servidor e gravado no banco
    (tabela `subscriptions`, status `aguardando_pagamento`).
-3. O site tenta abrir o pagamento no provedor (Stripe):
-   - **Sem as chaves configuradas**, responde com honestidade que o pagamento
-     online ainda não foi ativado — o cadastro fica guardado e o contato é
-     feito pelo WhatsApp. Nada de pagamento simulado.
-   - **Com `STRIPE_SECRET_KEY` no `.env`**, cria uma sessão de checkout de
-     assinatura mensal (valor e nome do plano vindos do cadastro) e redireciona
-     a cliente para a página segura do Stripe.
-4. O webhook `POST /api/webhooks/stripe` (com verificação de assinatura via
-   `STRIPE_WEBHOOK_SECRET`) atualiza o status: `ativa` quando o checkout
-   conclui, `cancelada` no cancelamento, `pagamento_falhou` em falha de cobrança.
+3. O site abre o pagamento no Asaas (API gratuita, sem mensalidade; o
+   Asaas cobra taxa por cobrança recebida — cartão, Pix ou boleto):
+   - **Sem `ASAAS_API_KEY` no `.env`**, responde com honestidade que o
+     pagamento online ainda não foi ativado — o cadastro fica guardado e o
+     contato é feito pelo WhatsApp. Nada de pagamento simulado.
+   - **Com a chave**, cria a cliente e a assinatura mensal no Asaas
+     (`billingType: UNDEFINED`, a pessoa escolhe cartão, Pix ou boleto) e
+     redireciona para a página segura do Asaas (`invoiceUrl`). Os dados do
+     cartão nunca passam por este site, e o CPF não fica guardado no banco.
+4. O webhook `POST /api/webhooks/asaas` (token `ASAAS_WEBHOOK_TOKEN` no
+   cabeçalho `asaas-access-token`) atualiza o status: `ativa` em
+   `PAYMENT_CONFIRMED`/`PAYMENT_RECEIVED`, `pagamento_falhou` em vencimento
+   ou recusa, `cancelada` em `SUBSCRIPTION_DELETED`.
 
-Para ativar o pagamento de verdade: crie a conta no provedor (ex.: Stripe ou
-Mercado Pago), coloque as chaves no `.env` do servidor (nunca no código nem no
-GitHub) e cadastre a URL do webhook no painel do provedor.
+Para ativar o pagamento de verdade: crie a conta gratuita no Asaas em nome
+da dona do site, gere a chave de API, coloque `ASAAS_API_KEY`,
+`ASAAS_ENV=production` e `ASAAS_WEBHOOK_TOKEN` no `.env` do servidor
+(nunca no código, no chat nem no GitHub) e cadastre o webhook no painel do
+Asaas. Antes, teste com `ASAAS_ENV=sandbox` e a chave do ambiente de testes.
 
 ## Banco de dados
 
@@ -110,7 +115,7 @@ git push -u origin main
 
 1. Marca, textos, WhatsApp, endereço e depoimentos reais (em `config/site.config.js`).
 2. Planos e preços reais.
-3. Conta no provedor de pagamento + chaves no `.env` do servidor + webhook cadastrado.
+3. Conta gratuita no Asaas + chave no `.env` do servidor + webhook cadastrado.
 4. Hospedagem com HTTPS e volume persistente para o banco (ou PostgreSQL).
 5. Fotos reais otimizadas no lugar das composições gráficas.
 6. Domínio próprio apontado e `APP_URL`/`urlPublica` atualizados.

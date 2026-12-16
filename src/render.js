@@ -378,6 +378,7 @@ html[data-tema="branco"] :is(.botao,.topo,.cartao,.plano,.form){transition:none}
     <p>Preencha seus dados e escolha o plano. Você será direcionada ao pagamento seguro para concluir a assinatura.</p>
     <label>Nome completo<input name="name" type="text" autocomplete="name" required minlength="3" maxlength="80" placeholder="Seu nome"></label>
     <label>E-mail<input name="email" type="email" autocomplete="email" required maxlength="120" placeholder="voce@email.com"></label>
+    <label>CPF (para a cobrança)<input name="cpf" inputmode="numeric" autocomplete="off" required maxlength="14" placeholder="000.000.000-00"></label>
     <label>WhatsApp (com DDD)<input name="phone" type="tel" autocomplete="tel" required maxlength="20" placeholder="(11) 98765-4321"></label>
     <label>Plano<select name="planId" required>
       <option value="essencial">Plano Essencial — 2 sessões/mês — R$ 179/mês</option>
@@ -388,7 +389,7 @@ html[data-tema="branco"] :is(.botao,.topo,.cartao,.plano,.form){transition:none}
     <label style="position:absolute;left:-9999px" aria-hidden="true">Não preencha<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
     <button type="submit" class="botao botao-escuro" style="width:100%">Confirmar assinatura</button>
     <p id="form-msg" class="form-msg" role="status" aria-live="polite"></p>
-    <p>Seus dados ficam guardados com segurança e são usados só para a sua assinatura e agendamentos.</p>
+    <p>Pagamento pelo Asaas: cartão de crédito, Pix ou boleto, na página segura do Asaas. Seus dados ficam guardados com segurança e são usados só para a sua assinatura e agendamentos.</p>
   </form>
   </div>
 </section>
@@ -406,7 +407,7 @@ html[data-tema="branco"] :is(.botao,.topo,.cartao,.plano,.form){transition:none}
     <div><img class="logo-rodape" src="${FOTOS.logo}" alt="Logo Espaço Lú Ramalho — Massoterapia, Saúde e Bem-estar"><h3>Ciene Massoterapeuta</h3><p>Bem-estar, beleza e autocuidado em SP. Massagem humanizada para dores físicas e emocionais, spa de pés, maca especial e Protocolo 10, com planos mensais sem fidelidade.</p></div>
     <div><h4>Navegação</h4><ul><li><a href="#inicio">Início</a></li><li><a href="#relinespas">Serviços</a></li><li><a href="#packages">Pacotes</a></li><li><a href="planos.html" target="_blank" rel="noopener">Planos de assinatura</a></li><li><a href="planos.html#assinar" target="_blank" rel="noopener">Assinar agora</a></li></ul></div>
     <div><h4>Atendimento</h4><ul><li><a class="whats-link" href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20as%20massagens%20e%20os%20planos." target="_blank" rel="noopener">Chamar no WhatsApp</a></li><li><a href="https://www.instagram.com/ciene.massoterapeuta/" target="_blank" rel="noopener">Instagram: @ciene.massoterapeuta</a></li><li>Itaquaquecetuba/SP — endereço e horário a confirmar</li><li>Parcerias, eventos e marcas pelo Instagram</li></ul></div>
-    <div><h4>Privacidade e segurança</h4><p>Seus dados são usados somente para a sua assinatura, agendamentos e contato pelo WhatsApp e e-mail. Não vendemos nem compartilhamos seus dados com terceiros para publicidade. O pagamento é feito em ambiente seguro do provedor de pagamento, sem guardar os dados do seu cartão neste site. Você pode pedir a correção ou a exclusão dos seus dados a qualquer momento pelo WhatsApp ou e-mail.</p></div>
+    <div><h4>Privacidade e segurança</h4><p>Seus dados são usados somente para a sua assinatura, agendamentos e contato pelo WhatsApp e e-mail. Não vendemos nem compartilhamos seus dados com terceiros para publicidade. O pagamento é feito pelo Asaas, em ambiente seguro dele, com cartão, Pix ou boleto, sem guardar os dados do seu cartão neste site. Você pode pedir a correção ou a exclusão dos seus dados a qualquer momento pelo WhatsApp ou e-mail.</p></div>
   </div>
   <div class="rodape-base"><span>© 2026 Ciene Massoterapeuta — Bem-estar, Beleza e Autocuidado. Todos os direitos reservados.</span><span>Planos sem fidelidade · Cancele quando quiser</span></div>
 </footer>
@@ -427,7 +428,7 @@ html[data-tema="branco"] :is(.botao,.topo,.cartao,.plano,.form){transition:none}
   fetch('/api/assinaturas',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:form.name.value,email:form.email.value,phone:form.phone.value,planId:select.value,consent:form.consent.checked,website:form.website.value})})
   .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j};});})
   .then(function(res){if(!res.ok)throw new Error(res.j.erro||'Confira os dados e tente de novo.');msg.textContent=res.j.mensagem+' Abrindo o pagamento seguro…';
-   return fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({subscriptionId:res.j.id})}).then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j};});});})
+   return fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({subscriptionId:res.j.id,cpf:form.cpf.value})}).then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j};});});})
   .then(function(res){if(res.ok&&res.j.url){window.location.href=res.j.url;}else{msg.textContent=res.j.erro||'Cadastro guardado. Entraremos em contato pelo WhatsApp.';}})
   .catch(function(e){msg.textContent=e.message||'Não foi possível enviar agora. Tente de novo.';});
  });

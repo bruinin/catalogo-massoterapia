@@ -4,7 +4,7 @@ export function securityHeaders(nonce = "") {
   const inline = nonce ? ` 'nonce-${nonce}'` : "";
   return {
   "Content-Security-Policy":
-    `default-src 'self'; style-src 'self'${inline}; style-src-attr 'unsafe-inline'; script-src 'self'${inline}; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self' https://checkout.stripe.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'`,
+    `default-src 'self'; style-src 'self'${inline}; style-src-attr 'unsafe-inline'; script-src 'self'${inline}; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self' https://www.asaas.com https://sandbox.asaas.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'`,
   "X-Content-Type-Options": "nosniff",
   "Referrer-Policy": "strict-origin-when-cross-origin",
   "X-Frame-Options": "DENY",
@@ -83,18 +83,3 @@ export function verifySessionToken(token, secret) {
   return a.length === b.length && timingSafeEqual(a, b);
 }
 
-// Verificação de assinatura do webhook do Stripe (esquema oficial t=...,v1=...).
-export function verifyStripeSignature(rawBody, header, secret, toleranceSec = 300) {
-  const parts = Object.fromEntries(
-    String(header || "")
-      .split(",")
-      .map((p) => p.split("=").map((s) => s.trim()))
-      .filter((p) => p.length === 2)
-  );
-  if (!parts.t || !parts.v1) return false;
-  if (Math.abs(Date.now() / 1000 - Number(parts.t)) > toleranceSec) return false;
-  const expected = createHmac("sha256", secret).update(`${parts.t}.${rawBody}`).digest("hex");
-  const a = Buffer.from(parts.v1);
-  const b = Buffer.from(expected);
-  return a.length === b.length && timingSafeEqual(a, b);
-}
