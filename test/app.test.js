@@ -33,7 +33,10 @@ test("página inicial responde com as seções e headers de segurança", async (
   assert.equal(r.status, 200);
   const html = await r.text();
   for (const trecho of [
-    "Resiay — Redefina o Relaxamento",
+    "Ciene Massoterapeuta — Redefina o Relaxamento",
+    "@ciene.massoterapeuta",
+    "Protocolo 10",
+    "Liberação Miofascial",
     "RELAXE, RENOVE",
     "Pacotes",
     "Agendar agora",

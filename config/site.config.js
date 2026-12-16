@@ -8,7 +8,7 @@
 
 export const site = {
   // ⚠️ TROCAR: nome da marca / profissional
-  marca: "Resiay",
+  marca: "Ciene Massoterapeuta",
   profissional: "Massoterapia & Bem-Estar",
   slogan: "Redefine Relaxation",
   descricaoSeo:
@@ -19,9 +19,9 @@ export const site = {
   whatsapp: "5511999999999",
   whatsappMensagem: "Olá! Vim pelo site e quero saber mais sobre as massagens e os planos.",
   email: "contato@exemplo.com.br", // ⚠️ TROCAR
-  endereco: "Rua Exemplo, 123 — Centro, São Paulo/SP", // ⚠️ TROCAR
+  endereco: "Itaquaquecetuba/SP — endereço completo a confirmar", // ⚠️ CONFIRMAR com a Ciene
   horario: "Segunda a sábado, das 9h às 19h", // ⚠️ TROCAR
-  instagram: "https://www.instagram.com/", // ⚠️ TROCAR pelo perfil real
+  instagram: "https://www.instagram.com/ciene.massoterapeuta/",
 
   hero: {
     titulo: "Redefine Relaxation",
