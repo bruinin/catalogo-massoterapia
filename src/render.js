@@ -50,7 +50,7 @@ a{text-decoration:none}
 .topo{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:1.5rem;padding:1rem 5vw;background:#14100d;color:#fff}
 .marca{color:#fff;font-size:1.6rem;letter-spacing:.02em;font-family:Georgia,serif;display:flex;align-items:center;gap:.65rem}
 .marca img{width:2.9rem;height:2.9rem;border-radius:50%;background:#fff;object-fit:cover;flex:none}
-.logo-rodape{width:13rem;height:auto;border-radius:1.2rem;background:#fff;object-fit:contain;display:block;margin-bottom:1rem}
+.logo-rodape{width:9.5rem;height:auto;border-radius:1.2rem;background:#fff;object-fit:contain;display:block;margin-bottom:1rem}
 .topo nav{margin:0 auto;display:flex;gap:1.4rem}
 .topo nav a{color:#e8dcc8;font-size:1rem;font-weight:600}
 .topo .direita{display:flex;align-items:center;gap:1.2rem;color:#e8dcc8;font-size:1rem;font-weight:600}
@@ -297,7 +297,7 @@ html[data-tema="branco"] .voltar-planos{background:#000;color:#fff;border-color:
  .rodape{padding:3rem 6vw 7rem;text-align:left}
  .rodape-grade{grid-template-columns:1fr;gap:2rem}
  .rodape-base{flex-direction:column;gap:.5rem}
- .logo-rodape{width:11rem;height:auto}
+ .logo-rodape{width:8rem;height:auto}
  .whats-flutuante{right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom));width:3.6rem;height:3.6rem}
 }
 
